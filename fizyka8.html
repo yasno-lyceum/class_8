@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фізика 8 клас · Бар’яхтар, Божинова, Довгий</title>
+<meta name="claude:search" content="Інтерактивний курс з «Фізики» для 8 класу з 70 уроків за шістьма темами. Світла сторінка з небесною шапкою, вибором уроку та вкладками: урок, теорія, терміни, картки, вправи, тест і ігри. За правильні відповіді нараховуються зірочки.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#3b9cff;--sky-l:#e6f3ff;--sun:#ffc93c;--sun-l:#fff6d9;--grass:#22b77a;--grass-l:#e2f8ee;--coral:#ff6b4a;--coral-l:#ffece7;--violet:#7c5cf0;--violet-l:#efeaff;--ink:#1f2a44;--muted:#5d6b86;--card:#fff;--bg:#f5f9ff;--line:#e3eaf5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+button,select,input{font-family:inherit}button{cursor:pointer}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#5ab6ff 0%,#8fd0ff 55%,#c9ecff 100%);color:#fff;padding:30px 20px 64px;text-align:center}
+.hero h1{margin:0;font-size:clamp(26px,5.4vw,46px);font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.08)}
+.hero p{margin:8px 0 0;font-weight:700;font-size:clamp(14px,2.4vw,18px);opacity:.95}
+.hero h1,.hero p,.badge{position:relative;z-index:2}
+.hero h1{color:#0b2a55;text-shadow:0 0 6px #fff,0 0 12px #fff,0 2px 0 rgba(255,255,255,.9)}.hero p{color:#0b2a55;opacity:1}.hero .badge{color:#0b2a55}
+.hero .sun{position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#ffe58a 0 45%,#ffc93c 46% 60%,transparent 61%);animation:spin 30s linear infinite}
+.hero .cloud{position:absolute;background:#fff;border-radius:50px;opacity:.9}
+.hero .cloud::before,.hero .cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:120px;height:38px;top:40px;left:6%;animation:drift 18s ease-in-out infinite alternate}.c1::before{width:56px;height:56px;top:-28px;left:16px}.c1::after{width:42px;height:42px;top:-18px;left:58px}
+.c2{width:90px;height:30px;top:100px;right:16%;animation:drift 22s ease-in-out infinite alternate-reverse}.c2::before{width:44px;height:44px;top:-22px;left:12px}.c2::after{width:32px;height:32px;top:-14px;left:46px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{to{transform:translateX(60px)}}
+.badge{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);padding:5px 14px;border-radius:999px;font-weight:800;font-size:15px}
+.hills{position:absolute;left:0;right:0;bottom:-2px;height:50px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;max-width:1100px;margin:0 auto;scrollbar-width:none;align-items:center}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:800;font-size:15px;transition:.15s}
+.tab:hover{border-color:var(--sky)}.tab.on{background:var(--sky);border-color:var(--sky);color:#fff;box-shadow:0 4px 12px rgba(59,156,255,.35)}
+.score{flex:0 0 auto;margin-left:auto;background:var(--sun-l);border:2px solid var(--sun);padding:8px 14px;border-radius:999px;font-weight:900;font-size:15px}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 80px}
+.panel{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(22px,4vw,30px);font-weight:900;margin:6px 0 4px}h3{font-size:20px;font-weight:900;margin:0 0 8px}h4{margin:14px 0 4px;font-weight:900}
+.lead{color:var(--muted);margin:0 0 18px;font-weight:600}
+.box{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 6px 22px rgba(31,42,68,.07);margin-bottom:22px;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px;background:var(--violet-l);color:#5a3fd0}
+.note{background:var(--sun-l);border-left:5px solid var(--sun);border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:600}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.words li{background:#fafcff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.words b{font-weight:800}.words .ua{display:block;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gc{border:2px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px}.gc{color:#000}.gc.on{background:#e6dcff;border-color:var(--violet);color:#000}
+.fc-wrap{perspective:1200px;max-width:520px;margin:0 auto}
+.fc{position:relative;height:260px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1);cursor:pointer}.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;box-shadow:0 12px 30px rgba(31,42,68,.12)}
+.front{background:linear-gradient(145deg,#fff,#eef6ff);border:3px solid #cfe5ff}.back{background:linear-gradient(145deg,#fffaf0,#fff1cc);border:3px solid #ffe39a;transform:rotateY(180deg)}
+.face .big{font-size:clamp(22px,5vw,34px);font-weight:900;line-height:1.25}.face .small{color:var(--muted);font-size:14px;margin-top:10px;font-weight:700}
+.fc-ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{border:none;border-radius:14px;padding:10px 18px;font-weight:800;font-size:15px;background:var(--sky);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn:disabled{opacity:.5}
+.btn.g{background:var(--grass)}.btn.o{background:var(--coral)}.btn.v{background:var(--violet)}.btn.y{background:var(--sun);color:var(--ink)}.btn.l{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.qq{padding:10px 0;border-top:1px dashed var(--line)}.qq:first-child{border-top:none}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:700;font-size:16px;color:var(--ink)}.opt:hover{border-color:var(--sky)}
+.opt.ok{border-color:var(--grass);background:var(--grass-l)}.opt.no{border-color:var(--coral);background:var(--coral-l)}
+.exp{display:none;font-size:15px;background:var(--sky-l);border-radius:10px;padding:6px 12px;margin-top:4px;font-weight:600}
+.chip{display:inline-block;margin:4px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 14px;font-weight:700;font-size:16px;cursor:pointer;user-select:none}
+.chip:hover{border-color:var(--sky)}.chip.sel{border-color:var(--sky);background:var(--sky-l)}.chip.ok{border-color:var(--grass);background:var(--grass-l);color:#13875a;cursor:default}.chip.bad{animation:sh .35s;border-color:var(--coral);background:var(--coral-l)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.bucket{min-height:90px;border:2px dashed var(--sky);border-radius:16px;padding:8px;cursor:pointer;background:#fafcff}.bucket b{display:block;color:var(--sky);margin-bottom:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:700px}
+.fb{font-weight:800;margin-top:8px;font-size:15px}.fb.ok{color:#13875a}.fb.no{color:#d4462a}
+select.sl{font:700 16px Nunito,system-ui,sans-serif;border:2px solid var(--line);border-radius:12px;padding:4px 8px;background:#fff}select.sl.ok{background:var(--grass-l);border-color:var(--grass)}select.sl.no{background:var(--coral-l);border-color:var(--coral)}
+.fi{margin:10px 0;font-size:17px;line-height:2.1;font-weight:600}
+.cw{border-collapse:collapse;margin:10px auto}.cw td{width:36px;height:36px;padding:0;position:relative}
+.cw td.c{border:2px solid var(--sky);background:#fff;border-radius:6px}.cw td.c input{width:100%;height:100%;border:0;text-align:center;font:900 17px Nunito,system-ui,sans-serif;text-transform:uppercase;background:transparent;color:var(--ink);padding:0}
+.cw td.c.ok{background:var(--grass-l)}.cw td.c.no{background:var(--coral-l)}.cw sup{position:absolute;top:0;left:3px;font:800 9px Nunito,sans-serif;color:var(--sky)}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;font-weight:600}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mc{height:74px;border-radius:14px;background:var(--sky);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:800 13px Nunito,sans-serif;cursor:pointer;padding:4px}
+.mc.up{background:#fff;color:var(--ink);border:2px solid var(--sky)}.mc.done{background:var(--grass-l);border:2px solid var(--grass);color:var(--ink)}
+.p15{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:560px;margin:10px auto}
+.pt{min-height:78px;background:var(--sky);color:#fff;border-radius:14px;padding:6px;font:700 14px Nunito,sans-serif;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.pt.e{background:transparent;border:2px dashed var(--line);cursor:default}.pt small{position:absolute;top:2px;right:8px;color:var(--sun);font-weight:900}
+input.tx{width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:700}
+.tm{font:900 36px Nunito,sans-serif;color:var(--sky)}
+.theory h4{color:var(--sky)}.theory ul,.theory ol{padding-left:22px}.theory li{margin:4px 0}
+.def{background:var(--sun-l);border-left:5px solid var(--sun);border-radius:12px;padding:12px 16px;margin:12px 0;font-weight:600}.def b{color:#c27c00}
+.note.g,.theory .note{background:var(--grass-l);border-left:5px solid var(--grass);border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn{background:var(--coral-l);border-left:5px solid var(--coral);border-radius:12px;padding:12px 16px;margin:12px 0;font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.rule{background:#fafcff;border:1px solid var(--line);border-top:5px solid var(--sky);border-radius:14px;padding:10px 14px}.rule h4{margin:0 0 4px;color:var(--sky);font-size:16px}.rule p{margin:0}
+.tbl{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:16px;border-radius:12px;overflow:hidden}.tbl th{background:var(--sky);color:#fff;padding:8px 10px;text-align:left}.tbl td{padding:7px 10px;border:1px solid var(--line)}
+.ex{background:var(--sky-l);border-radius:12px;padding:8px 14px;margin:8px 0;font-weight:600}.ex small{display:block;color:var(--muted)}
+.scheme{background:#fff;border:2px dashed var(--sky);border-radius:14px;padding:12px;margin:12px 0;text-align:center;font-weight:700}
+.timeline{border-left:4px solid var(--sky);margin:12px 0 12px 10px;padding-left:14px}.timeline p{margin:6px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.95em}
+.fr i{font-style:normal;border-bottom:2px solid currentColor;padding:0 4px}.fr b{font-weight:700;padding:0 4px}
+.hw{background:var(--sun-l);border:2px dashed var(--sun);border-radius:16px;padding:14px 18px;font-weight:700;white-space:pre-wrap;word-break:break-word}
+.meta{font-size:14px;color:var(--muted);font-weight:700;margin:0 0 14px;white-space:pre-wrap}
+.lessonbar{max-width:1100px;margin:0 auto;padding:14px 16px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lessonbar select{flex:1 1 220px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:800;font-size:15px;background:#fff;color:var(--ink);min-width:0}
+.lessonbar .btn{padding:9px 16px}
+.sumb{font-size:18px;line-height:2.1;background:var(--sun-l);border-radius:16px;padding:12px 18px;font-weight:700}
+.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--sky);text-align:center;cursor:pointer;font-weight:900;color:var(--sky);padding:0 6px;background:var(--sky-l);border-radius:8px}.blank.ok{background:var(--grass-l);border-color:var(--grass);color:var(--ink)}
+@media(max-width:560px){.pair,.clues{grid-template-columns:1fr}.hero{padding-bottom:56px}.mem{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <h1 id="h-title"></h1>
+  <p id="h-sub"></p>
+  <div class="badge">🎯 Читай → тренуйся → перевіряй себе</div>
+  <svg class="hills" viewBox="0 0 1200 50" preserveAspectRatio="none"><path d="M0 50V28Q150 0 300 24T600 22T900 26T1200 18V50Z" fill="#f5f9ff"></path></svg>
+</header>
+<div class="lessonbar"><button class="btn l" id="bp" aria-label="Попередній урок">◀</button><select id="sel" aria-label="Урок"></select><button class="btn l" id="bn" aria-label="Наступний урок">▶</button></div>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main id="main"></main>
+<script>
+const ROWS=[{"title": "Прості механізми. Похила площина.", "mat": "", "hw": ""}, {"title": "Важіль. Момент сили. Умова рівноваги важеля.", "mat": "", "hw": ""}, {"title": "Розв’язування задач.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 1 «Вивчення умови рівноваги важеля».", "mat": "", "hw": ""}, {"title": "Рухомий і нерухомий блоки.", "mat": "", "hw": ""}, {"title": "Узагальнення та систематизація знань. Захист навчальних проєктів.", "mat": "", "hw": ""}, {"title": "Комплексна підсумкова робота № 1 з теми «Прості механізми. Момент сили».", "mat": "", "hw": ""}, {"title": "Механічна робота. Одиниця роботи.", "mat": "", "hw": ""}, {"title": "Потужність. Одиниці потужності.", "mat": "", "hw": ""}, {"title": "Коефіцієнт корисної дії механізмів.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 2 «Визначення ККД похилої площини».", "mat": "", "hw": ""}, {"title": "Механічна енергія. Потенціальна енергія.", "mat": "", "hw": ""}, {"title": "Кінетична енергія. Повна механічна енергія.", "mat": "", "hw": ""}, {"title": "Закон збереження і перетворення механічної енергії.", "mat": "", "hw": ""}, {"title": "Розв’язування задач.", "mat": "", "hw": ""}, {"title": "Узагальнення та систематизація знань. Захист навчальних проєктів.", "mat": "", "hw": ""}, {"title": "Комплексна підсумкова робота № 2 з теми «Механічна робота. Потужність. Енергія».", "mat": "", "hw": ""}, {"title": "Тепловий стан. Температура та її вимірювання.", "mat": "", "hw": ""}, {"title": "Залежність розмірів фізичних тіл від температури.", "mat": "", "hw": ""}, {"title": "Внутрішня енергія. Способи зміни внутрішньої енергії.", "mat": "", "hw": ""}, {"title": "Теплопровідність.", "mat": "", "hw": ""}, {"title": "Конвекція.", "mat": "", "hw": ""}, {"title": "Випромінювання.", "mat": "", "hw": ""}, {"title": "Кількість теплоти, що поглинається тілом під час нагрівання або виділяється під час охолодження. Питома теплоємність речовини.", "mat": "", "hw": ""}, {"title": "Розв’язування задач.", "mat": "", "hw": ""}, {"title": "Тепловий баланс.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 3 «Вивчення теплового балансу за умови змішування води різної температури».", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 4 «Визначення питомої теплоємності речовини».", "mat": "", "hw": ""}, {"title": "Узагальнення та систематизація знань. Захист навчальних проєктів.", "mat": "", "hw": ""}, {"title": "Комплексна підсумкова робота № 3 з теми «Температура. Внутрішня енергія. Теплопередача».", "mat": "", "hw": ""}, {"title": "Агрегатний стан речовини.", "mat": "", "hw": ""}, {"title": "Плавлення та кристалізація.", "mat": "", "hw": ""}, {"title": "Питома теплота плавлення.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 5 «Визначення питомої теплоти плавлення льоду».", "mat": "", "hw": ""}, {"title": "Пароутворення. Випаровування. Кипіння. Конденсація.", "mat": "", "hw": ""}, {"title": "Питома теплота пароутворення.", "mat": "", "hw": ""}, {"title": "Теплота згоряння палива. Коефіцієнт корисної дії нагрівника.", "mat": "", "hw": ""}, {"title": "Розв’язування задач.", "mat": "", "hw": ""}, {"title": "Принцип дії теплових двигунів. ККД теплового двигуна.", "mat": "", "hw": ""}, {"title": "Деякі види теплових двигунів.", "mat": "", "hw": ""}, {"title": "Теплоенергетика. Способи збереження енергетичних ресурсів.", "mat": "", "hw": ""}, {"title": "Узагальнення та систематизація знань. Захист навчальних проєктів.", "mat": "", "hw": ""}, {"title": "Комплексна підсумкова робота № 4 з теми «Зміна агрегатного стану речовини. Теплові двигуни».", "mat": "", "hw": ""}, {"title": "Електричний заряд. Закон збереження електричного заряду.", "mat": "", "hw": ""}, {"title": "Електричне поле.", "mat": "", "hw": ""}, {"title": "Механізм електризації. Електроскоп.", "mat": "", "hw": ""}, {"title": "Закон Кулона.", "mat": "", "hw": ""}, {"title": "Розв’язування задач.", "mat": "", "hw": ""}, {"title": "Електричний струм. Електрична провідність металів.", "mat": "", "hw": ""}, {"title": "Дії електричного струму.", "mat": "", "hw": ""}, {"title": "Джерела електричного струму.", "mat": "", "hw": ""}, {"title": "Електричне коло та його елементи.", "mat": "", "hw": ""}, {"title": "Сила струму. Одиниця сили струму. Амперметр.", "mat": "", "hw": ""}, {"title": "Електрична напруга. Одиниця напруги. Вольтметр.", "mat": "", "hw": ""}, {"title": "Електричний опір. Закон Ома для ділянки кола.", "mat": "", "hw": ""}, {"title": "Розрахунок опору провідника. Питомий опір речовини. Реостати.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 6 «Вимірювання опору провідника за допомогою амперметра та вольтметра».", "mat": "", "hw": ""}, {"title": "Узагальнення та систематизація знань. Захист навчальних проєктів. Комплексна підсумкова робота № 5 з теми «Електричний заряд. Електричне поле. Електричний струм».", "mat": "", "hw": ""}, {"title": "Послідовне з’єднання провідників.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 7 «Дослідження електричного кола з послідовним з’єднанням провідників».", "mat": "", "hw": ""}, {"title": "Паралельне з’єднання провідників.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 8 «Дослідження електричного кола з паралельним з’єднанням провідників».", "mat": "", "hw": ""}, {"title": "Мішане з’єднання провідників.", "mat": "", "hw": ""}, {"title": "Робота і потужність електричного струму.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 9 «Вимірювання потужності споживача електроенергії».", "mat": "", "hw": ""}, {"title": "Теплова дія струму. Закон Джоуля – Ленца. Запобіжники.", "mat": "", "hw": ""}, {"title": "Лабораторна робота № 10 «Визначення ККД електричного нагрівника».", "mat": "", "hw": ""}, {"title": "Узагальнення та систематизація знань. Захист навчальних проєктів. Комплексна підсумкова робота № 6 з теми «З’єднання споживачів струму. Робота і потужність електричного струму».", "mat": "", "hw": ""}, {"title": "Аналіз діагностувальної роботи.", "mat": "", "hw": ""}, {"title": "Підбиття підсумків за рік", "mat": "", "hw": ""}];
+const LESSONS={};
+const L=(n,o)=>{LESSONS[n]=o};
+const mq=(a,b,c,d,e)=>[a,[b,c,d],e||''];
+const dfn=t=>`<div class="def">${t}</div>`;
+const nt=t=>`<div class="note">${t}</div>`;
+const wn=t=>`<div class="warn">${t}</div>`;
+const rl=(...a)=>`<div class="rules">${a.map(x=>`<div class="rule"><h4>${x[0]}</h4>${x[1]}</div>`).join('')}</div>`;
+const tb=(h,rows)=>`<table class="tbl"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const ex=(t,a)=>`<div class="ex">${t}${a?`<small>${a}</small>`:''}</div>`;
+const sc=t=>`<div class="scheme">${t}</div>`;
+const tm=(...a)=>`<div class="timeline">${a.map(x=>`<p>${x}</p>`).join('')}</div>`;
+const QZ=(...qs)=>({k:'quiz',qs:qs.map(x=>({q:x[0],o:x[1],e:x[2]}))});
+
+/* ===== ТЕМА 1. Прості механізми. Момент сили ===== */
+L(1,{par:'§ 1',
+goals:['назвати види простих механізмів','пояснити, що таке виграш у силі'],
+th:`${dfn('<b>Прості механізми</b> — це пристрої, призначені для зміни значення чи напрямку сили або для зміни її значення та напрямку одночасно.')}
+${tb(['Група','Види'],[['похила площина','пандус, клин, гвинт'],['важіль','важіль, колесо на осі, блок, коловорот']])}
+${dfn('Якщо простий механізм дає виграш у силі, то ми обов’язково отримуємо програш у відстані; і навпаки, виграш у відстані супроводжується програшем у силі.')}
+<p><b>Похила площина</b> — плоска поверхня, розташована під кутом до горизонту. Піднімати вантаж по похилій площині легше, але шлях довший.</p>`,
+acts:[
+{k:'sort',buckets:['Різновид похилої площини','Різновид важеля'],items:[['пандус',0],['клин',0],['гвинт',0],['блок',1],['коловорот',1],['колесо на осі',1]]},
+{k:'match',pairs:[['виграш у силі','програш у відстані'],['виграш у відстані','програш у силі'],['пандус','похила площина'],['блок','різновид важеля']]},
+QZ(['Для чого використовують прості механізми?',['для зміни значення чи напрямку сили','для зменшення маси тіла','для збільшення швидкості світла'],'Так сказано в підручнику.'])],
+more:[mq('Прості механізми — це…','пристрої для зміни сили','двигуни','прилади для вимірювань'),
+mq('До похилої площини належить:','клин','блок','коловорот'),
+mq('До важеля належить:','коловорот','гвинт','пандус'),
+mq('Виграш у силі супроводжується…','програшем у відстані','виграшем у відстані','виграшем у часі'),
+mq('Гвинт — різновид…','похилої площини','важеля','блока'),
+mq('Пандус полегшує…','підняття вантажу','нагрівання','вимірювання'),
+mq('Колесо на осі — різновид…','важеля','похилої площини','клина'),
+mq('Прості механізми змінюють…','значення чи напрямок сили','масу','густину')],
+sum:'<b>Прості механізми</b> змінюють значення чи напрямок сили; виграш у силі — це <b>програш у відстані</b>.',
+words:[['МЕХАНІЗМ','простий пристрій'],['ПЛОЩИНА','похила'],['ВАЖІЛЬ','проста машина'],['БЛОК','колесо з жолобом'],['КЛИН','похила площина'],['ГВИНТ','різновид площини'],['ПАНДУС','полегшує підйом']]});
+
+L(2,{par:'§ 2',
+goals:['дати означення важеля, плеча й моменту сили','записати умову рівноваги важеля'],
+th:`${dfn('<b>Важіль</b> — це тверде тіло, яке може обертатися навколо нерухомої осі.')}
+${dfn('<b>Плече сили</b> — найкоротша відстань від осі обертання важеля до лінії дії сили. <b>Момент сили</b> — фізична величина, яка характеризує обертальну дію сили й дорівнює добутку сили, що діє на тіло, на плече цієї сили: <b>M = Fd</b>, [M] = Н·м.')}
+${dfn('<b>Умова рівноваги важеля (правило моментів):</b> важіль перебуває в рівновазі, якщо сума моментів сил, які обертають важіль проти ходу годинникової стрілки, дорівнює сумі моментів сил, які обертають важіль за ходом годинникової стрілки.')}
+<p>Правило важеля: <b>{F~1~|F~2~} = {d~2~|d~1~}</b>.</p>`,
+acts:[
+{k:'match',pairs:[['M = Fd','момент сили'],['d','плече сили'],['Н·м','одиниця моменту сили'],['F~1~ : F~2~ = d~2~ : d~1~','правило важеля']]},
+QZ(['F = 20 Н, плече 0,5 м. Момент сили?',['10 Н·м','40 Н·м','2,5 Н·м'],'M = 20·0,5 = 10.'],['Сила 30 Н діє на плече 2 м. Яку силу треба прикласти до плеча 6 м для рівноваги?',['10 Н','90 Н','5 Н'],'30·2 = F·6; F = 10.']),
+{k:'tf',items:[['Важіль завжди дає виграш у силі.',false,'Не завжди; наприклад, за рівних плечей виграшу немає.'],['Момент сили залежить від плеча.',true,'M = Fd.']]}],
+more:[mq('Важіль — це…','тверде тіло, що обертається навколо нерухомої осі','рідина','газ'),
+mq('Плече сили — це…','найкоротша відстань від осі до лінії дії сили','довжина важеля','вага тіла'),
+mq('Момент сили:','M = Fd','M = F : d','M = F + d'),
+mq('Одиниця моменту сили:','Н·м','Н','Дж/с'),
+mq('F1 = 10 Н, d1 = 3 м. M1 =','30 Н·м','3,3 Н·м','13 Н·м'),
+mq('Важіль у рівновазі, якщо…','суми моментів за й проти годинникової стрілки рівні','сили рівні завжди','плечі рівні завжди'),
+mq('F1 : F2 =','d2 : d1','d1 : d2','d1 · d2'),
+mq('Більше плече — для рівноваги потрібна сила…','менша','більша','нульова')],
+sum:'<b>M = Fd</b>, [Н·м]; <b>правило моментів</b>: сума моментів за годинниковою стрілкою = сумі проти; <b>F~1~ : F~2~ = d~2~ : d~1~</b>.',
+words:[['ВАЖІЛЬ','обертається навколо осі'],['ПЛЕЧЕ','відстань до лінії дії сили'],['МОМЕНТ','обертальна дія сили'],['ВІСЬ','нерухома'],['РІВНОВАГА','стан важеля'],['ПРАВИЛО','моментів'],['СИЛА','діє на важіль']]});
+
+L(3,{par:'Розв’язування задач',
+goals:['розв’язувати задачі на правило моментів','обчислювати моменти сил і плечі'],
+th:`${dfn('<b>Формули:</b> M = Fd; умова рівноваги М~1~ = М~2~, тобто F~1~d~1~ = F~2~d~2~; {F~1~|F~2~} = {d~2~|d~1~}.')}
+${rl(['Задача 1','<p>На важіль діє сила 40 Н на плече 0,3 м. Яку силу треба прикласти на плече 0,6 м з іншого боку? 40·0,3 = F·0,6; F = 12 : 0,6 = 20 Н.</p>'],['Задача 2','<p>Довжина важеля 1,2 м. Сили 6 Н і 18 Н діють на кінці. Де має бути вісь? d~1~ : d~2~ = 18 : 6 = 3 : 1; d~1~ = 0,9 м, d~2~ = 0,3 м.</p>'])}`,
+acts:[
+{k:'match',pairs:[['F = 40 Н, d = 0,3 м','M = 12 Н·м'],['M = 12 Н·м, d = 0,6 м','F = 20 Н'],['F1 : F2 = 3 : 1','d1 : d2 = 1 : 3'],['F = 5 Н, d = 2 м','M = 10 Н·м']]},
+QZ(['Правильна умова рівноваги важеля?',['F1·d1 = F2·d2','F1 + d1 = F2 + d2','F1 = d2'],'Моменти рівні.'],['Сила 10 Н, плече 0,4 м. Момент?',['4 Н·м','25 Н·м','0,04 Н·м'],'10·0,4 = 4.']),
+{k:'order',items:['записати умову й перевести одиниці','записати умову рівноваги моментів','підставити значення','розв’язати рівняння','записати відповідь']}],
+more:[mq('Умова рівноваги:','F1d1 = F2d2','F1 + F2 = 0','d1 = d2 завжди'),
+mq('F1 = 8 Н, d1 = 0,5 м, d2 = 0,25 м. F2 =','16 Н','4 Н','2 Н'),
+mq('M = 6 Н·м, F = 3 Н. d =','2 м','18 м','0,5 м'),
+mq('Плечі рівні → сили для рівноваги…','рівні','різні','нульові'),
+mq('1 см у м:','0,01 м','0,1 м','1 м'),
+mq('Одиниця моменту:','Н·м','Н','м'),
+mq('Збільшення плеча при тій самій силі → момент…','збільшується','зменшується','не змінюється'),
+mq('Виграш у силі за важелем =','d2 : d1 (відношення плечей)','F1 · F2','d1 + d2')],
+sum:'<b>F~1~d~1~ = F~2~d~2~</b>; плечі <b>обернено пропорційні</b> силам; одиниці — <b>СІ</b>.',
+words:[['МОМЕНТ','сили'],['ПЛЕЧЕ','відстань'],['ЗАДАЧА','на важіль'],['ФОРМУЛА','залежність'],['СИЛА','F'],['РІВНОВАГА','умова'],['ВІДПОВІДЬ','результат']]});
+
+L(4,{par:'Лабораторна робота № 1',
+goals:['дослідити умову рівноваги важеля','перевірити правило моментів'],
+th:`${dfn('<b>Лабораторна робота № 1 «Вивчення умови рівноваги важеля».</b> Мета — експериментально перевірити правило моментів: <b>F~1~d~1~ = F~2~d~2~</b>.')}
+${rl(['Хід роботи','<p>1) Закріпіть важіль на штативі й урівноважте його. 2) Підвісьте до лівої частини вантажі (відома сила F~1~), виміряйте плече d~1~. 3) Праворуч підвісьте вантажі так, щоб важіль урівноважився, запишіть F~2~ та d~2~. 4) Обчисліть M~1~ = F~1~d~1~ та M~2~ = F~2~d~2~. 5) Порівняйте.</p>'])}
+${tb(['№','F~1~, Н','d~1~, м','M~1~, Н·м','F~2~, Н','d~2~, м','M~2~, Н·м'],[['1','…','…','…','…','…','…'],['2','…','…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['урівноважити важіль','підвісити вантажі зліва й виміряти плече','урівноважити вантажами справа','обчислити моменти','порівняти моменти']},
+QZ(['M1 = 0,60 Н·м, M2 = 0,58 Н·м. Який висновок?',['моменти майже рівні, умова виконується','правило хибне','жодного висновку'],'Різниця — похибка вимірювань.'],['Що вимірюють лінійкою?',['плечі сил','сили','маси'],'d1 і d2.']),
+{k:'match',pairs:[['штатив','тримає важіль'],['лінійка','плечі сил'],['вантажі','створюють сили'],['M = F·d','момент сили']]}],
+more:[mq('Мета роботи № 1:','перевірити умову рівноваги важеля','виміряти густину','виміряти швидкість'),
+mq('Плечі вимірюють…','лінійкою','динамометром','мензуркою'),
+mq('Сила вантажу:','F = mg','F = m : g','F = m + g'),
+mq('У рівновазі M1 …','= M2','> M2','< M2'),
+mq('Вантаж 0,1 кг. F =','1 Н','0,1 Н','10 Н'),
+mq('Різницю моментів пояснюють…','похибками вимірювань','хибністю закону','магнітним полем'),
+mq('Перед початком важіль…','урівноважують','нахиляють','закріплюють жорстко'),
+mq('Результати записують…','у таблицю','не записують','лише усно')],
+sum:'У рівновазі <b>M~1~ = M~2~</b>; плечі міряють <b>лінійкою</b>; невелика різниця — <b>похибка</b>.',
+words:[['ВАЖІЛЬ','досліджуваний пристрій'],['ШТАТИВ','тримає важіль'],['ВАНТАЖ','створює силу'],['ЛІНІЙКА','міряє плече'],['МОМЕНТ','порівнюють'],['ПОХИБКА','пояснює різницю'],['РІВНОВАГА','стан важеля']]});
+
+L(5,{par:'§ 3',
+goals:['розрізняти рухомий і нерухомий блоки','пояснити, який виграш у силі вони дають'],
+th:`${dfn('<b>Блок</b> — це простий механізм, що має форму колеса із жолобом, яке може обертатися навколо своєї осі.')}
+${tb(['Блок','Особливості'],[['нерухомий','подібний до важеля з однаковими плечима; не дає виграшу в силі, проте дозволяє змінювати напрямок дії сили'],['рухомий','подібний до важеля з відношенням плечей 1 : 2; дає виграш у силі у 2 рази, але це супроводжується програшем у відстані у 2 рази']])}
+<p>Для рухомого блока: <b>F = {P|2}</b>, а відстань, на яку тягнуть мотузку, удвічі більша за висоту підйому вантажу. Жоден простий механізм не дає виграшу в роботі.</p>`,
+acts:[
+{k:'sort',buckets:['Нерухомий блок','Рухомий блок'],items:[['змінює напрямок сили',0],['не дає виграшу в силі',0],['виграш у силі у 2 рази',1],['програш у відстані у 2 рази',1]]},
+QZ(['Вага вантажу 100 Н. Яку силу треба прикласти до рухомого блока (без урахування тертя)?',['50 Н','100 Н','200 Н'],'F = P : 2 = 50.'],['Який блок змінює напрямок дії сили?',['нерухомий','рухомий','обидва, але не змінюють значення'],'Нерухомий блок.']),
+{k:'match',pairs:[['нерухомий блок','важіль з рівними плечима'],['рухомий блок','важіль з плечима 1 : 2'],['виграш у силі 2 рази','програш у відстані 2 рази'],['виграш у роботі','не дає жоден механізм']]}],
+more:[mq('Блок — це…','колесо із жолобом, що обертається навколо осі','пласка площина','гвинт'),
+mq('Нерухомий блок…','не дає виграшу в силі','дає виграш у 2 рази','дає виграш у 4 рази'),
+mq('Рухомий блок дає виграш у силі…','у 2 рази','у 4 рази','не дає'),
+mq('Рухомий блок: програш у відстані…','у 2 рази','немає','у 4 рази'),
+mq('Вантаж 60 Н, рухомий блок. F =','30 Н','60 Н','120 Н'),
+mq('Виграш у роботі дає…','жоден простий механізм','блок','важіль'),
+mq('Нерухомий блок змінює…','напрямок сили','значення сили','масу'),
+mq('Рухомий блок подібний до важеля з плечима…','1 : 2','1 : 1','2 : 3')],
+sum:'<b>Нерухомий блок</b> змінює напрямок сили; <b>рухомий</b> — виграш у силі у <b>2 рази</b> (програш у відстані у 2 рази); <b>виграшу в роботі немає</b>.',
+words:[['БЛОК','колесо із жолобом'],['ЖОЛОБ','на колесі блока'],['ВИГРАШ','у силі'],['ПРОГРАШ','у відстані'],['НЕРУХОМИЙ','змінює напрямок'],['РУХОМИЙ','виграш удвічі'],['МОТУЗКА','тягнуть за неї']]});
+
+L(6,{par:'Узагальнення. Захист проєктів',pool:[1,2,3,4,5],
+goals:['систематизувати знання про прості механізми й момент сили','представити навчальні проєкти'],
+th:`${dfn('<b>Узагальнення та систематизація знань.</b> Прості механізми, важіль, плече сили, момент сили, правило моментів, блоки.')}
+<p>Захист проєктів: «Прості механізми в побуті та техніці», «Важіль у природі та медицині».</p>`});
+
+L(7,{par:'Комплексна підсумкова робота № 1',pool:[1,2,3,4,5],
+goals:['перевірити знання з теми «Прості механізми. Момент сили»'],
+th:`${dfn('<b>Комплексна підсумкова робота № 1</b> із теми «Прості механізми. Момент сили».')}
+${nt('Повторіть § 1–3.')}`});
+
+/* ===== ТЕМА 2. Механічна робота. Потужність. Енергія ===== */
+L(8,{par:'§ 4',
+goals:['дати означення механічної роботи','обчислювати роботу сталої сили'],
+th:`${dfn('<b>Механічна робота A</b> — фізична величина, що характеризує результат дії сили й дорівнює добутку модуля сили на шлях, пройдений тілом у напрямку дії сили: <b>A = Fl</b>.')}
+<p>Одиниця роботи в СІ — джоуль: <b>1 Дж = 1 Н · 1 м</b>. Роботу не виконано, якщо сила є, а переміщення немає, або якщо сила перпендикулярна до переміщення.</p>
+${tb(['Кратні одиниці','Значення'],[['1 кДж','1000 Дж'],['1 МДж','1 000 000 Дж']])}
+<p>Формули: <b>A = Fl</b>, <b>F = {A|l}</b>, <b>l = {A|F}</b>.</p>`,
+acts:[
+{k:'match',pairs:[['A = Fl','механічна робота'],['Дж','одиниця роботи'],['1 кДж','1000 Дж'],['F = A : l','сила']]},
+{k:'sort',buckets:['Робота виконується','Робота не виконується'],items:[['піднімання вантажу',0],['тягнення санчат',0],['утримання штанги нерухомо',1],['рух по інерції без сили',1]]},
+QZ(['Сила 50 Н перемістила тіло на 4 м. Робота?',['200 Дж','12,5 Дж','54 Дж'],'A = 50·4 = 200.'],['Скільки джоулів у 3 кДж?',['3000','30','300'],'Кіло — тисяча.'])],
+more:[mq('Механічна робота:','A = Fl','A = F : l','A = F + l'),
+mq('Одиниця роботи:','джоуль','ват','ньютон'),
+mq('1 Дж =','1 Н·м','1 Н·с','1 Вт'),
+mq('F = 20 Н, l = 3 м. A =','60 Дж','6,7 Дж','23 Дж'),
+mq('Робота дорівнює нулю, якщо…','немає переміщення','є переміщення','сила велика'),
+mq('A = 100 Дж, l = 5 м. F =','20 Н','500 Н','0,05 Н'),
+mq('2 МДж =','2 000 000 Дж','2000 Дж','200 Дж'),
+mq('Робота характеризує…','результат дії сили','швидкість','масу')],
+sum:'<b>A = Fl</b>, [Дж] = Н·м; робота є, коли є <b>сила і переміщення</b> у напрямку сили.',
+words:[['РОБОТА','Fl'],['ДЖОУЛЬ','одиниця роботи'],['СИЛА','F'],['ШЛЯХ','l'],['ПЕРЕМІЩЕННЯ','умова роботи'],['КІЛОДЖОУЛЬ','тисяча джоулів'],['ДІЯ','результат якої робота']]});
+
+L(9,{par:'§ 5',
+goals:['дати означення потужності','обчислювати потужність і роботу за потужністю'],
+th:`${dfn('<b>Потужність N</b> — фізична величина, яка характеризує швидкість виконання роботи й дорівнює відношенню виконаної роботи до часу, за який цю роботу виконано: <b>N = {A|t}</b>.')}
+<p>Одиниця потужності в СІ — <b>ват (Вт)</b>: 1 Вт = 1 Дж/с. Позасистемна одиниця — кінська сила: 1 к. с. ≈ 735,5 Вт. Якщо тіло рухається рівномірно: <b>N = Fv</b>.</p>
+<p>Звідси: <b>A = Nt</b>, <b>t = {A|N}</b>. Чим більшу силу тяги створює двигун і чим більша швидкість руху, тим більша потужність двигуна.</p>`,
+acts:[
+{k:'match',pairs:[['N = A : t','потужність'],['Вт','одиниця потужності'],['N = Fv','потужність при рівномірному русі'],['1 к. с.','≈ 735,5 Вт']]},
+QZ(['За 10 с виконано роботу 500 Дж. Потужність?',['50 Вт','5000 Вт','0,02 Вт'],'500 : 10 = 50.'],['Потужність 200 Вт. Яку роботу виконано за 30 с?',['6000 Дж','6,7 Дж','230 Дж'],'A = Nt = 200·30.']),
+{k:'sort',buckets:['Більша потужність','Менша потужність'],items:[['робота 1000 Дж за 1 с',0],['робота 500 Дж за 1 с',1],['робота 100 Дж за 10 с',1],['робота 1000 Дж за 10 с',1]]}],
+more:[mq('Потужність — це…','швидкість виконання роботи','сила','шлях'),
+mq('Одиниця потужності:','ват','джоуль','ньютон'),
+mq('1 Вт =','1 Дж/с','1 Дж·с','1 Н/м'),
+mq('A = 600 Дж, t = 20 с. N =','30 Вт','12 000 Вт','0,03 Вт'),
+mq('N = 40 Вт, t = 5 с. A =','200 Дж','8 Дж','0,125 Дж'),
+mq('1 кВт =','1000 Вт','100 Вт','10 Вт'),
+mq('Потужність при рівномірному русі:','N = Fv','N = F : v','N = v : F'),
+mq('Більша потужність — робота виконується…','швидше','повільніше','однаково')],
+sum:'<b>N = A : t</b>, [Вт] = Дж/с; <b>A = Nt</b>; при рівномірному русі <b>N = Fv</b>; 1 к. с. ≈ 735,5 Вт.',
+words:[['ПОТУЖНІСТЬ','швидкість роботи'],['ВАТ','одиниця потужності'],['ЧАС','t'],['РОБОТА','A'],['ДВИГУН','має потужність'],['КІЛОВАТ','тисяча ватів'],['ШВИДКІСТЬ','v']]});
+
+L(10,{par:'§ 6',
+goals:['дати означення ККД механізму','обчислювати ККД'],
+th:`${dfn('<b>Коефіцієнт корисної дії механізму (ККД)</b> — фізична величина, яка дорівнює відношенню корисної роботи до повної роботи: <b>η = {A~кор~|A~повна~} · 100 %</b>.')}
+<p><b>Корисна робота</b> — що саме нам потрібно зробити (підняти, пересунути тіло). <b>Повна робота</b> — як ми це робимо (тягнемо, штовхаємо тощо). <b>ККД будь-якого механізму завжди менший від 100 %.</b></p>
+${tb(['Механізм','A~кор~','A~повна~'],[['нерухомий блок','mgh','F~тяги~·h'],['рухомий блок','mgh','F~тяги~·2h'],['похила площина','mgh','F~тяги~·l']])}`,
+acts:[
+{k:'match',pairs:[['A кор','підняти тіло'],['A повна','робота сили тяги'],['η','A кор : A повна'],['ККД < 100 %','завжди']]},
+QZ(['A кор = 80 Дж, A повна = 100 Дж. ККД?',['80 %','125 %','20 %'],'80 : 100 = 0,8.'],['Чи може ККД механізму бути більшим за 100 %?',['ні, завжди менший','так','іноді так'],'Так сказано в підручнику.']),
+{k:'tf',items:[['ККД завжди менший від 100 %.',true,'Частина роботи витрачається на тертя тощо.'],['Корисна робота більша за повну.',false,'Корисна завжди менша.']]}],
+more:[mq('ККД — це…','відношення корисної роботи до повної','добуток робіт','різниця робіт'),
+mq('ККД механізму…','менший від 100 %','більший за 100 %','дорівнює 200 %'),
+mq('Корисна робота при підніманні вантажу:','mgh','Fl','Nt'),
+mq('A кор = 45 Дж, A повна = 50 Дж. η =','90 %','111 %','10 %'),
+mq('η = 75 %, A повна = 200 Дж. A кор =','150 Дж','267 Дж','75 Дж'),
+mq('Для похилої площини A повна =','F·l','F·h','mgl'),
+mq('ККД вимірюється у…','відсотках','ватах','джоулях'),
+mq('Збільшення тертя ККД…','зменшує','збільшує','не змінює')],
+sum:'<b>η = A~кор~ : A~повна~ · 100 %</b>; ККД завжди <b>менший за 100 %</b>; жоден механізм не дає <b>виграшу в роботі</b>.',
+words:[['ККД','ефективність механізму'],['КОРИСНА','робота'],['ПОВНА','робота'],['ВІДСОТОК','одиниця ККД'],['ТЕРТЯ','зменшує ККД'],['МЕХАНІЗМ','має ККД'],['ВІДНОШЕННЯ','корисної до повної']]});
+
+L(11,{par:'Лабораторна робота № 2',
+goals:['визначити ККД похилої площини','порівняти корисну й повну роботи'],
+th:`${dfn('<b>Лабораторна робота № 2 «Визначення ККД похилої площини».</b> Мета — виміряти корисну й повну роботи та обчислити <b>η = {A~кор~|A~повна~} · 100 %</b>.')}
+${rl(['Хід роботи','<p>1) Виміряйте вагу P бруска динамометром. 2) Виміряйте висоту h та довжину l похилої площини. 3) Рівномірно тягніть брусок вздовж площини, запишіть силу тяги F. 4) A~кор~ = Ph; A~повна~ = Fl; η = A~кор~ : A~повна~ · 100 %.</p>'])}
+${tb(['P, Н','h, м','F, Н','l, м','A~кор~, Дж','A~повна~, Дж','η, %'],[['…','…','…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['виміряти вагу бруска','виміряти висоту й довжину площини','виміряти силу тяги','обчислити роботи','обчислити ККД']},
+QZ(['P = 2 Н, h = 0,2 м, F = 1 Н, l = 0,5 м. η?',['80 %','125 %','20 %'],'A кор = 0,4; A повна = 0,5; η = 80 %.'],['Чому брусок тягнуть рівномірно?',['щоб сила тяги дорівнювала силі опору руху','щоб було легше','щоб заощадити час'],'Інакше сила тяги не відповідає умові.']),
+{k:'match',pairs:[['A кор = Ph','підняти тіло на висоту'],['A повна = Fl','робота сили тяги'],['динамометр','вага й сила тяги'],['лінійка','h та l']]}],
+more:[mq('Мета роботи № 2:','визначити ККД похилої площини','виміряти густину','виміряти тиск'),
+mq('A кор =','Ph','Fl','Nt'),
+mq('A повна =','Fl','Ph','mg'),
+mq('Силу тяги вимірюють…','динамометром','лінійкою','термометром'),
+mq('P = 4 Н, h = 0,1 м. A кор =','0,4 Дж','40 Дж','0,025 Дж'),
+mq('η менше 100 %, бо…','є тертя','закон хибний','вага мала'),
+mq('Тягнуть брусок…','рівномірно','ривками','з прискоренням'),
+mq('Результати записують…','у таблицю','не записують','лише усно')],
+sum:'<b>η = Ph : (Fl) · 100 %</b>; брусок тягнуть <b>рівномірно</b>; ККД < 100 %, бо є <b>тертя</b>.',
+words:[['ПОХИЛА','площина'],['БРУСОК','тіло'],['ДИНАМОМЕТР','вимірює силу'],['ВИСОТА','h'],['ДОВЖИНА','l'],['ТЯГА','сила'],['ККД','результат']]});
+
+L(12,{par:'§ 7',
+goals:['пояснити, що таке механічна енергія','обчислювати потенціальну енергію'],
+th:`${dfn('<b>Механічна енергія</b> — фізична величина, яка є мірою руху та взаємодії тіл. Це «запас роботи», яку може виконати тіло внаслідок руху або внаслідок взаємодії. Одиниця — джоуль: [E] = Дж.')}
+${dfn('<b>Потенціальна енергія E~p~</b> — енергія, зумовлена взаємодією тіл або частин тіла. Піднятого тіла: <b>E~p~ = mgh</b> (h — висота відносно нульового рівня). Пружно деформованої пружини (шнура): <b>E~p~ = {kx^2^|2}</b>.')}
+<p>Значення потенціальної енергії залежить від вибору нульового рівня.</p>`,
+acts:[
+{k:'match',pairs:[['E~p~ = mgh','потенціальна енергія піднятого тіла'],['E~p~ = kx²/2','енергія пружини'],['нульовий рівень','від нього відлічують висоту'],['Дж','одиниця енергії']]},
+QZ(['m = 2 кг, h = 5 м, g = 10. E~p~?',['100 Дж','10 Дж','0,25 Дж'],'2·10·5 = 100.'],['Що таке механічна енергія?',['мірa руху та взаємодії тіл','сила','швидкість'],'Це запас роботи.']),
+{k:'sort',buckets:['Має потенціальну енергію','Не має потенціальної енергії (відносно землі)'],items:[['яблуко на гілці',0],['стиснута пружина',0],['камінь на землі',1],['м’яч на підлозі',1]]}],
+more:[mq('Механічна енергія — це…','запас роботи','швидкість','сила'),
+mq('Одиниця енергії:','джоуль','ват','ньютон'),
+mq('Потенціальна енергія піднятого тіла:','mgh','mv²/2','Fl'),
+mq('Потенціальна енергія пружини:','kx²/2','mgh','mv'),
+mq('m = 1 кг, h = 3 м. E~p~ =','30 Дж','3 Дж','0,3 Дж'),
+mq('Збільшення висоти вдвічі → E~p~…','збільшується вдвічі','зменшується','не змінюється'),
+mq('Значення E~p~ залежить від…','нульового рівня','кольору','форми'),
+mq('Стиснута пружина має…','потенціальну енергію','лише кінетичну','нічого')],
+sum:'<b>E~p~ = mgh</b> (піднятого тіла), <b>E~p~ = kx²/2</b> (пружини); енергія — «запас роботи», [Дж].',
+words:[['ЕНЕРГІЯ','запас роботи'],['ПОТЕНЦІАЛЬНА','енергія взаємодії'],['ВИСОТА','h'],['ПРУЖИНА','має енергію'],['РІВЕНЬ','нульовий'],['ДЖОУЛЬ','одиниця'],['МАСА','m']]});
+
+L(13,{par:'§ 8',
+goals:['обчислювати кінетичну енергію','пояснити, що таке повна механічна енергія'],
+th:`${dfn('<b>Кінетична енергія E~k~</b> — енергія, зумовлена рухом тіла: <b>E~k~ = {mv^2^|2}</b>, де m — маса тіла, v — швидкість руху тіла.')}
+${dfn('<b>Повна механічна енергія</b> — сума кінетичної та потенціальної енергій: <b>E = E~k~ + E~p~</b>.')}
+<p>Кінетична енергія залежить від маси та швидкості; якщо швидкість зросла вдвічі — енергія зросла вчетверо.</p>`,
+acts:[
+{k:'match',pairs:[['E~k~ = mv²/2','кінетична енергія'],['E = Ek + Ep','повна механічна енергія'],['v збільшилась у 2 рази','Ek збільшилась у 4 рази'],['Дж','одиниця енергії']]},
+QZ(['m = 2 кг, v = 3 м/с. E~k~?',['9 Дж','6 Дж','18 Дж'],'2·9/2 = 9.'],['Яка енергія тіла масою 1 кг на висоті 10 м зі швидкістю 0? (g = 10)',['100 Дж','10 Дж','0'],'Лише потенціальна.']),
+{k:'sort',buckets:['Має кінетичну енергію','Не має кінетичної енергії'],items:[['автомобіль, що їде',0],['політ кулі',0],['книга на столі',1],['камінь у спокої',1]]}],
+more:[mq('Кінетична енергія:','mv²/2','mgh','kx²/2'),
+mq('Повна механічна енергія:','Ek + Ep','Ek − Ep','Ek · Ep'),
+mq('Швидкість зросла в 3 рази → E~k~…','зросла у 9 разів','зросла у 3 рази','не змінилась'),
+mq('m = 4 кг, v = 5 м/с. E~k~ =','50 Дж','10 Дж','100 Дж'),
+mq('Тіло в спокої має E~k~…','= 0','максимальну','від’ємну'),
+mq('Кінетична енергія залежить від…','маси й швидкості','висоти','жорсткості'),
+mq('E~k~ = 8 Дж, E~p~ = 12 Дж. E =','20 Дж','4 Дж','96 Дж'),
+mq('Одиниця кінетичної енергії:','Дж','Вт','Н')],
+sum:'<b>E~k~ = mv²/2</b>, <b>E = E~k~ + E~p~</b>; при зростанні швидкості вдвічі кінетична енергія зростає <b>вчетверо</b>.',
+words:[['КІНЕТИЧНА','енергія руху'],['ШВИДКІСТЬ','v'],['ПОВНА','енергія'],['СУМА','Ek і Ep'],['ЕНЕРГІЯ','величина'],['РУХ','джерело Ek'],['МАСА','m']]});
+
+L(14,{par:'§ 9',
+goals:['сформулювати закон збереження механічної енергії','пояснити перетворення енергії'],
+th:`${dfn('<b>Закон збереження і перетворення механічної енергії:</b> у системі тіл, які взаємодіють одне з одним тільки силами пружності та силами тяжіння, повна механічна енергія не змінюється.')}
+<p>Під час падіння: E~p~ ↓, E~k~ ↑; під час підйому: E~p~ ↑, E~k~ ↓. Тобто <b>E~k0~ + E~p0~ = E~k~ + E~p~</b>.</p>
+${dfn('Якщо в системі існує тертя, то повна механічна енергія із часом зменшується: частина механічної енергії перетворюється на внутрішню.')}`,
+acts:[
+{k:'match',pairs:[['падіння тіла','Ep ↓, Ek ↑'],['підйом тіла','Ep ↑, Ek ↓'],['є тертя','енергія зменшується'],['немає тертя','E = const']]},
+QZ(['Тіло падає без тертя. Що відбувається з повною енергією?',['не змінюється','зростає','зменшується'],'Закон збереження.'],['Куди «зникає» механічна енергія за наявності тертя?',['перетворюється на внутрішню','пропадає','стає світлом завжди'],'Нагріваються тіла.']),
+{k:'order',items:['тіло на найбільшій висоті','тіло починає падати','Ep зменшується, Ek зростає','тіло біля землі — максимальна Ek']}],
+more:[mq('Закон збереження енергії діє для…','сил пружності й тяжіння','будь-яких сил','лише сили тертя'),
+mq('Під час падіння E~p~…','зменшується','збільшується','не змінюється'),
+mq('Під час падіння E~k~…','збільшується','зменшується','нульова'),
+mq('Повна енергія без тертя…','стала','зростає','зменшується'),
+mq('За наявності тертя частина енергії стає…','внутрішньою','потенціальною','нулем'),
+mq('На максимальній висоті швидкість 0 → E~k~ =','0','максимальна','нескінченна'),
+mq('Маятник без тертя: Ep → Ek → …','Ep','нічого','тепло'),
+mq('Біля землі (h = 0) E~p~ =','0','mgh','максимальна')],
+sum:'Без тертя <b>E~k~ + E~p~ = const</b>; є тертя — частина енергії перетворюється на <b>внутрішню</b>.',
+words:[['ЗАКОН','збереження енергії'],['ПАДІННЯ','Ep у Ek'],['ТЕРТЯ','втрата енергії'],['МАЯТНИК','Ep і Ek'],['ПЕРЕТВОРЕННЯ','енергії'],['ПІДЙОМ','Ek у Ep'],['ЕНЕРГІЯ','зберігається']]});
+
+L(15,{par:'Розв’язування задач',
+goals:['розв’язувати задачі на роботу, потужність, ККД та енергію'],
+th:`${dfn('<b>Формули:</b> A = Fl; N = {A|t}; N = Fv; η = {A~кор~|A~повна~} · 100 %; E~p~ = mgh; E~k~ = {mv^2^|2}.')}
+${rl(['Задача 1','<p>Кран піднімає вантаж масою 200 кг на висоту 6 м за 12 с. A = mgh = 200·10·6 = 12 000 Дж; N = 12 000 : 12 = 1000 Вт.</p>'],['Задача 2','<p>Куля масою 10 г летить зі швидкістю 600 м/с. E~k~ = 0,01·600²:2 = 1800 Дж.</p>'],['Задача 3','<p>Тіло падає з висоти 20 м. Швидкість біля землі за законом збереження: mgh = mv²/2; v = √(2gh) = 20 м/с.</p>'])}`,
+acts:[
+{k:'match',pairs:[['200 кг, 6 м, 12 с','N = 1000 Вт'],['10 г, 600 м/с','E k = 1800 Дж'],['h = 20 м, падіння','v = 20 м/с'],['A кор 60 Дж, A повна 80 Дж','η = 75 %']]},
+QZ(['Двигун виконав роботу 3000 Дж за 1 хв. Потужність?',['50 Вт','3000 Вт','180 000 Вт'],'3000 : 60 = 50.'],['m = 5 кг, h = 4 м, g = 10. E~p~?',['200 Дж','20 Дж','2 Дж'],'5·10·4.']),
+{k:'order',items:['записати умову й перевести одиниці','вибрати формулу','підставити значення','обчислити','записати відповідь']}],
+more:[mq('10 г у кг:','0,01 кг','0,1 кг','10 кг'),
+mq('2 хв у с:','120 с','20 с','200 с'),
+mq('m = 3 кг, v = 2 м/с. E~k~ =','6 Дж','3 Дж','12 Дж'),
+mq('A = 600 Дж, t = 30 с. N =','20 Вт','18 000 Вт','0,05 Вт'),
+mq('η = 60 %, A повна = 50 Дж. A кор =','30 Дж','83 Дж','3000 Дж'),
+mq('Падіння з 5 м, g = 10: v =','10 м/с','5 м/с','50 м/с'),
+mq('mgh при m = 2 кг, h = 3 м, g = 10:','60 Дж','6 Дж','23 Дж'),
+mq('Перед розрахунками одиниці…','приводять до СІ','не змінюють','змінюють довільно')],
+sum:'<b>A = Fl</b>, <b>N = A : t</b>, <b>η = A~кор~ : A~повна~</b>, <b>E~p~ = mgh</b>, <b>E~k~ = mv²/2</b>; завжди <b>одиниці СІ</b>.',
+words:[['ЗАДАЧА','на роботу й енергію'],['КРАН','піднімає вантаж'],['ПОТУЖНІСТЬ','N'],['РОБОТА','A'],['ЕНЕРГІЯ','E'],['ШВИДКІСТЬ','v'],['ВІДПОВІДЬ','результат']]});
+
+L(16,{par:'Узагальнення. Захист проєктів',pool:[8,9,10,11,12,13,14,15],
+goals:['систематизувати знання про роботу, потужність, енергію','представити навчальні проєкти'],
+th:`${dfn('<b>Узагальнення та систематизація знань.</b> Механічна робота, потужність, ККД, кінетична й потенціальна енергії, закон збереження енергії.')}
+<p>Захист проєктів: «Перетворення енергії в природі й техніці», «Потужність побутових приладів».</p>`});
+
+L(17,{par:'Комплексна підсумкова робота № 2',pool:[8,9,10,11,12,13,14,15],
+goals:['перевірити знання з теми «Механічна робота. Потужність. Енергія»'],
+th:`${dfn('<b>Комплексна підсумкова робота № 2</b> із теми «Механічна робота. Потужність. Енергія».')}
+${nt('Повторіть § 4–9.')}`});
+
+/* ===== ТЕМА 3. Температура. Внутрішня енергія. Теплопередача ===== */
+L(18,{par:'§ 10',
+goals:['пояснити, що таке температура','користуватися шкалами Цельсія й Кельвіна'],
+th:`${dfn('<b>Температура</b> — фізична величина, яка характеризує стан теплової рівноваги системи тіл; міра середньої кінетичної енергії руху частинок речовини, з яких складається тіло.')}
+<p>Температуру позначають <b>t</b> (в °C) або <b>T</b> (в К). Зв’язок між шкалами: <b>t = T − 273</b>, тобто T = t + 273.</p>
+<p>Види термометрів: рідинні, біметалеві, електронні, рідинно-кристалічні.</p>
+${tb(['Подія','t, °C','T, К'],[['замерзання води','0','273'],['кипіння води','100','373'],['абсолютний нуль','−273','0']])}`,
+acts:[
+{k:'match',pairs:[['t = T − 273','зв’язок шкал'],['К','одиниця за Кельвіном'],['°C','одиниця за Цельсієм'],['термометр','прилад для вимірювання температури']]},
+QZ(['20 °C у кельвінах?',['293 К','253 К','−253 К'],'T = t + 273.'],['373 К у градусах Цельсія?',['100 °C','646 °C','−100 °C'],'t = T − 273.']),
+{k:'sort',buckets:['Рідинний термометр','Інший тип'],items:[['спиртовий',0],['ртутний',0],['електронний',1],['біметалевий',1]]}],
+more:[mq('Температура характеризує…','стан теплової рівноваги','масу','швидкість'),
+mq('Температура — міра…','середньої кінетичної енергії частинок','маси частинок','об’єму'),
+mq('0 °C у кельвінах:','273 К','0 К','100 К'),
+mq('0 К у градусах Цельсія:','−273 °C','0 °C','273 °C'),
+mq('t = T − …','273','100','373'),
+mq('Одиниця температури в СІ:','кельвін','градус Цельсія','калорія'),
+mq('Рідинний термометр містить…','спирт чи ртуть','воду з сіллю','газ під тиском'),
+mq('Кипіння води за Цельсієм:','100 °C','0 °C','373 °C')],
+sum:'<b>Температура</b> — міра середньої кінетичної енергії частинок; <b>t = T − 273</b>; одиниця в СІ — <b>кельвін</b>.',
+words:[['ТЕМПЕРАТУРА','стан рівноваги'],['ТЕРМОМЕТР','вимірює температуру'],['КЕЛЬВІН','одиниця СІ'],['ЦЕЛЬСІЙ','автор шкали'],['ШКАЛА','термометра'],['СПИРТ','рідина термометра'],['РІВНОВАГА','тепловий стан']]});
+
+L(19,{par:'§ 11',
+goals:['пояснити теплове розширення тіл','навести приклади його використання й урахування'],
+th:`${dfn('<b>Теплове розширення:</b> якщо температура збільшується, то об’єм газів, рідин і твердих тіл зростає. Виняток — вода при температурі від 0 до 4 °C: якщо t води збільшується, то її об’єм зменшується.')}
+<p><b>Причина:</b> якщо температура речовини збільшується, то збільшується швидкість руху її частинок, а отже, збільшується відстань між частинками.</p>
+${tb(['Наслідки','Використання','Урахування'],[['вітер, руйнування гір, течії','автоматичне вмикання/вимикання електроприладів, рівномірний прогрів рідин і газів','будівництво мостів, трубопроводів (розширювальна петля)']])}`,
+acts:[
+{k:'sort',buckets:['Використання теплового розширення','Урахування теплового розширення'],items:[['біметалева пластина в термостаті',0],['рідинний термометр',0],['зазори між рейками',1],['розширювальна петля трубопроводу',1]]},
+{k:'tf',items:[['Якщо температура зростає, об’єм тіла зазвичай зростає.',true,'Збільшується відстань між частинками.'],['Вода при нагріванні від 0 до 4 °C розширюється.',false,'Вона стискається — це виняток.']]},
+QZ(['Чому треба залишати зазори між рейками?',['рейки розширюються від нагрівання','вони легшають','вони втрачають масу'],'Теплове розширення.'])],
+more:[mq('Нагрівання — об’єм тіла зазвичай…','збільшується','зменшується','не змінюється'),
+mq('Причина розширення:','збільшення відстані між частинками','зростання маси','зростання густини'),
+mq('Виняток:','вода при 0–4 °C','залізо','повітря'),
+mq('Розширювальні петлі потрібні, щоб…','труби не пошкоджувалися','нагріти воду','зменшити тиск'),
+mq('Біметалева пластина використовується в…','термостатах','барометрах','динамометрах'),
+mq('Рідинний термометр працює завдяки…','розширенню рідини','стисканню газу','тертю'),
+mq('Мости будують із…','температурними швами','суцільним полотном без зазорів','скляним покриттям'),
+mq('При нагріванні швидкість частинок…','збільшується','зменшується','нульова')],
+sum:'<b>Нагрівання</b> збільшує об’єм (виняток — вода від 0 до 4 °C); причина — зростання відстаней між частинками; це <b>використовують</b> і <b>враховують</b>.',
+words:[['РОЗШИРЕННЯ','збільшення об’єму'],['ТЕРМОСТАТ','біметалева пластина'],['ЗАЗОР','між рейками'],['ТРУБОПРОВІД','має петлю'],['НАГРІВАННЯ','причина розширення'],['ВОДА','виняток'],['ЧАСТИНКИ','віддаляються']]});
+
+L(20,{par:'§ 12',
+goals:['дати означення внутрішньої енергії','назвати способи зміни внутрішньої енергії'],
+th:`${dfn('<b>Внутрішня енергія</b> — це сума кінетичних енергій теплового руху частинок, із яких складається тіло, і потенціальних енергій їхньої взаємодії.')}
+<p>Способи зміни внутрішньої енергії:</p>
+${tb(['Виконання роботи','Теплопередача'],[['над тілом виконують роботу — внутрішня енергія збільшується; тіло виконує роботу — зменшується','енергія самовільно передається від тіла з більшою температурою до тіла з меншою температурою; якщо температури рівні, теплообмін не відбувається']])}
+${dfn('<b>Кількість теплоти Q</b> — фізична величина, що дорівнює енергії, яку тіло отримує або віддає під час теплопередачі; [Q] = Дж.')}`,
+acts:[
+{k:'sort',buckets:['Виконання роботи','Теплопередача'],items:[['нагрівання при терті рук',0],['стискання газу в насосі',0],['нагрівання чаю в чашці',1],['нагрівання ложки в гарячій воді',1]]},
+{k:'match',pairs:[['внутрішня енергія','Ek частинок + Ep взаємодії'],['кількість теплоти','енергія при теплопередачі'],['Q','Дж'],['теплообмін','від гарячого до холодного']]},
+QZ(['Куди самовільно передається енергія під час теплопередачі?',['від тіла з більшою температурою до тіла з меншою','від холодного до гарячого','нікуди'],'Так сказано в підручнику.'])],
+more:[mq('Внутрішня енергія — сума…','Ek руху частинок і Ep взаємодії','лише Ek тіла','лише Ep тіла'),
+mq('Способи зміни внутрішньої енергії:','робота й теплопередача','лише робота','лише теплопередача'),
+mq('Над тілом виконали роботу → внутрішня енергія…','збільшилась','зменшилась','не змінилась'),
+mq('Тіло виконало роботу → внутрішня енергія…','зменшилась','збільшилась','не змінилась'),
+mq('Одиниця кількості теплоти:','джоуль','ват','кельвін'),
+mq('Температури рівні → теплообмін…','не відбувається','відбувається','залежить від маси'),
+mq('Теплопередача: енергія переходить…','від гарячого до холодного','від холодного до гарячого','хаотично'),
+mq('Кількість теплоти позначають…','Q','q','T')],
+sum:'<b>Внутрішня енергія</b> = Ek + Ep частинок; змінюється <b>роботою</b> або <b>теплопередачею</b>; кількість теплоти <b>Q</b> — у Дж.',
+words:[['ЕНЕРГІЯ','внутрішня'],['ТЕПЛОТА','кількість Q'],['РОБОТА','спосіб зміни енергії'],['ТЕПЛООБМІН','передача енергії'],['ЧАСТИНКИ','мають енергію'],['ДЖОУЛЬ','одиниця'],['ТІЛО','має внутрішню енергію']]});
+
+L(21,{par:'§ 13',
+goals:['пояснити теплопровідність','навести приклади добрих і поганих теплопровідників'],
+th:`${dfn('<b>Теплопровідність</b> — це вид теплопередачі, який зумовлений хаотичним рухом і взаємодією частинок речовини й не супроводжується перенесенням цієї речовини.')}
+${tb(['Добре проводять тепло','Погано проводять тепло'],[['метали','повітря, дерево, вода']])}
+<p>Погані провідники тепла (теплоізолятори) використовують у будівництві, побуті й природі: вовна, пух, пінопласт, сніг.</p>`,
+acts:[
+{k:'sort',buckets:['Добрі теплопровідники','Погані теплопровідники'],items:[['мідь',0],['залізо',0],['дерево',1],['повітря',1],['пінопласт',1]]},
+QZ(['Чи супроводжується теплопровідність перенесенням речовини?',['ні','так','завжди'],'Енергія передається без перенесення речовини.'],['Чому метал на дотик холодніший за дерево?',['метал краще проводить тепло від руки','метал має нижчу температуру','дерево гаряче'],'Відбувається швидший відтік тепла.']),
+{k:'match',pairs:[['метали','добре проводять тепло'],['повітря','погано проводить тепло'],['теплоізолятор','пінопласт'],['теплопровідність','без перенесення речовини']]}],
+more:[mq('Теплопровідність — це…','вид теплопередачі без перенесення речовини','рух води','електричний струм'),
+mq('Добре проводять тепло…','метали','повітря','вовна'),
+mq('Погано проводить тепло…','дерево','срібло','мідь'),
+mq('Хутро зігріває, бо містить…','повітря','метали','воду'),
+mq('Теплопровідність пов’язана з…','рухом і взаємодією частинок','випромінюванням','конвекцією'),
+mq('У вакуумі теплопровідність…','неможлива','найвища','нормальна'),
+mq('Каструлі роблять із…','металів','пластику лише','паперу'),
+mq('Ручки каструль — з…','поганих теплопровідників','металу','срібла')],
+sum:'<b>Теплопровідність</b> — передача енергії частинками <b>без перенесення речовини</b>; <b>метали</b> — добрі провідники, повітря, дерево — погані.',
+words:[['ТЕПЛОПРОВІДНІСТЬ','вид теплопередачі'],['МЕТАЛ','добрий провідник'],['ПОВІТРЯ','поганий провідник'],['ДЕРЕВО','поганий провідник'],['ІЗОЛЯТОР','утримує тепло'],['ЧАСТИНКИ','передають енергію'],['ВОВНА','зберігає тепло']]});
+
+L(22,{par:'§ 14',
+goals:['пояснити конвекцію','розрізняти природну й примусову конвекцію'],
+th:`${dfn('<b>Конвекція</b> — це вид теплопередачі, який здійснюється шляхом перенесення енергії потоками рідини або газу.')}
+${tb(['Природна','Примусова'],[['підігрів води, рідкої їжі; утворення бризів','вентилятор, насос, мішалка']])}
+<p>Конвекція можлива лише в рідинах і газах, не в твердих тілах. Нагріте повітря або рідина менш густі й піднімаються, холодні — опускаються. Застосування: обігрівання й охолодження помешкань.</p>`,
+acts:[
+{k:'match',pairs:[['конвекція','перенесення енергії потоками'],['бриз','природна конвекція'],['вентилятор','примусова конвекція'],['опалення кімнати','обігрів потоками повітря']]},
+{k:'order',items:['рідина нагрівається біля дна','нагріта рідина стає менш густою','вона піднімається вгору','холодна рідина опускається вниз']},
+QZ(['У яких середовищах можлива конвекція?',['у рідинах і газах','у твердих тілах','лише у вакуумі'],'Потрібне перенесення речовини.'])],
+more:[mq('Конвекція — це перенесення енергії…','потоками рідини чи газу','електромагнітними хвилями','частинками металу'),
+mq('Конвекція можлива в…','рідинах і газах','твердих тілах','вакуумі'),
+mq('Нагріте повітря…','піднімається','опускається','стоїть'),
+mq('Бриз — приклад…','природної конвекції','примусової конвекції','теплопровідності'),
+mq('Вентилятор створює…','примусову конвекцію','випромінювання','теплопровідність'),
+mq('Радіатор розташовують внизу, бо тепле повітря…','піднімається','опускається','нерухоме'),
+mq('Холодильники охолоджують…','конвекцією','лише випромінюванням','лише тертям'),
+mq('У твердому тілі конвекції…','немає','є','найсильніша')],
+sum:'<b>Конвекція</b> — перенесення енергії <b>потоками рідини чи газу</b>; буває природна й примусова; у твердих тілах і вакуумі її <b>немає</b>.',
+words:[['КОНВЕКЦІЯ','потоки рідини'],['БРИЗ','вітер біля моря'],['ПОТІК','переносить енергію'],['РАДІАТОР','нагріває повітря'],['ВЕНТИЛЯТОР','примусова'],['ГАЗ','середовище'],['РІДИНА','середовище']]});
+
+L(23,{par:'§ 15',
+goals:['пояснити випромінювання як вид теплопередачі','пояснити вплив кольору поверхні'],
+th:`${dfn('<b>Випромінювання</b> — це вид теплопередачі, у ході якого енергія передається за допомогою електромагнітних хвиль.')}
+<p>Випромінювання може відбуватись у вакуумі. Будь-яке тіло водночас випромінює й поглинає тепло. Що вищою є температура тіла, то більше тепла воно випромінює. Сильніше випромінюють і краще поглинають енергію тіла з темною поверхнею.</p>
+${tb(['Вид теплопередачі','Особливість'],[['теплопровідність','без перенесення речовини'],['конвекція','потоки рідини чи газу'],['випромінювання','електромагнітні хвилі, можливе у вакуумі']])}`,
+acts:[
+{k:'match',pairs:[['теплопровідність','передача частинками'],['конвекція','потоки рідини чи газу'],['випромінювання','електромагнітні хвилі'],['Сонце — Земля','випромінювання']]},
+QZ(['Який вид теплопередачі можливий у вакуумі?',['випромінювання','конвекція','теплопровідність'],'Електромагнітні хвилі поширюються у вакуумі.'],['Яка поверхня краще поглинає енергію?',['темна','світла','дзеркальна'],'Темні тіла поглинають краще.']),
+{k:'tf',items:[['Енергія Сонця доходить до Землі випромінюванням.',true,'Космос — майже вакуум.'],['Тіло лише випромінює, але не поглинає енергію.',false,'Воно водночас випромінює й поглинає.']]}],
+more:[mq('Випромінювання — перенесення енергії…','електромагнітними хвилями','потоками рідини','частинками металу'),
+mq('Випромінювання можливе у…','вакуумі','лише рідині','лише металі'),
+mq('Темна поверхня…','краще поглинає енергію','гірше поглинає','не поглинає'),
+mq('Вища температура тіла → випромінювання…','сильніше','слабше','нульове'),
+mq('Сонце гріє Землю через…','випромінювання','конвекцію','теплопровідність'),
+mq('Влітку носять світлий одяг, бо він…','менше поглинає енергії','більше поглинає','проводить струм'),
+mq('Тіло випромінює й поглинає тепло…','водночас','тільки взимку','ніколи'),
+mq('Термос має дзеркальні стінки, щоб…','відбивати випромінювання','нагрівати воду','створити звук')],
+sum:'<b>Випромінювання</b> — передача енергії <b>електромагнітними хвилями</b>, можливе у <b>вакуумі</b>; темні тіла випромінюють і поглинають <b>сильніше</b>.',
+words:[['ВИПРОМІНЮВАННЯ','вид теплопередачі'],['ХВИЛЯ','переносить енергію'],['ВАКУУМ','там можливе'],['СОНЦЕ','гріє Землю'],['ПОГЛИНАННЯ','темне краще'],['ТЕРМОС','відбиває тепло'],['ПОВЕРХНЯ','темна чи світла']]});
+
+L(24,{par:'§ 16',
+goals:['обчислювати кількість теплоти при нагріванні й охолодженні','пояснити питому теплоємність'],
+th:`${dfn('<b>Кількість теплоти Q</b>, яку поглинає тіло під час нагрівання або виділяє під час охолодження, прямо пропорційна масі m цього тіла, зміні його температури Δt та питомій теплоємності c речовини: <b>Q = cmΔt</b>.')}
+${dfn('<b>Питома теплоємність речовини</b> — фізична величина, що характеризує певну речовину й чисельно дорівнює кількості теплоти, яку необхідно передати цій речовині масою 1 кг, щоб нагріти її на 1 °C: <b>c = {Q|mΔt}</b>, [c] = Дж/(кг·°C).')}
+${tb(['Речовина','c, Дж/(кг·°C)'],[['вода','4200'],['лід','2100'],['алюміній','920'],['залізо','460'],['мідь','400']])}
+<p>Питома теплоємність залежить від агрегатного стану речовини.</p>`,
+acts:[
+{k:'match',pairs:[['Q = cmΔt','кількість теплоти'],['c','питома теплоємність'],['Дж/(кг·°C)','одиниця c'],['Δt = t2 − t1','зміна температури']]},
+QZ(['Яку кількість теплоти потрібно, щоб нагріти 2 кг води на 10 °C? (c = 4200)',['84 000 Дж','8400 Дж','840 Дж'],'Q = 4200·2·10.'],['У якої речовини c більша?',['у води (4200)','у заліза (460)','у міді (400)'],'Вода має велику теплоємність.']),
+{k:'order',items:['мідь','залізо','алюміній','лід','вода'],note:'від найменшої до найбільшої питомої теплоємності'}],
+more:[mq('Q = cmΔt. Від чого залежить Q?','від m, Δt, c','лише від c','лише від m'),
+mq('Одиниця питомої теплоємності:','Дж/(кг·°C)','Дж','кг'),
+mq('c води приблизно…','4200 Дж/(кг·°C)','420','42'),
+mq('m = 1 кг, Δt = 5 °C, c = 400. Q =','2000 Дж','80 Дж','405 Дж'),
+mq('Δt =','t2 − t1','t1 − t2','t1 + t2'),
+mq('Охолодження → тіло…','віддає теплоту','поглинає теплоту','не змінює'),
+mq('c залежить від…','речовини й агрегатного стану','маси','об’єму'),
+mq('Q = 8400 Дж, m = 1 кг, Δt = 2 °C. c =','4200','16 800','4200 кг')],
+sum:'<b>Q = cmΔt</b>; <b>c = Q : (mΔt)</b> — кількість теплоти для нагрівання <b>1 кг</b> на <b>1 °C</b>; c залежить від агрегатного стану.',
+words:[['ТЕПЛОЄМНІСТЬ','питома'],['ТЕПЛОТА','кількість Q'],['НАГРІВАННЯ','поглинає теплоту'],['ОХОЛОДЖЕННЯ','виділяє теплоту'],['РЕЧОВИНА','має c'],['ТЕМПЕРАТУРА','змінюється'],['МАСА','m']]});
+
+L(25,{par:'Розв’язування задач',
+goals:['розв’язувати задачі на Q = cmΔt'],
+th:`${dfn('<b>Формули:</b> Q = cmΔt; c = {Q|mΔt}; m = {Q|cΔt}; Δt = {Q|cm}.')}
+${rl(['Задача 1','<p>Скільки теплоти потрібно, щоб нагріти 3 кг алюмінію від 20 до 120 °C (c = 920)? Q = 920·3·100 = 276 000 Дж.</p>'],['Задача 2','<p>На скільки нагріється 2 кг води, якщо їй передали 42 000 Дж? Δt = 42 000 : (4200·2) = 5 °C.</p>'])}`,
+acts:[
+{k:'match',pairs:[['3 кг Al, 100 °C','276 000 Дж'],['2 кг води, 42 кДж','Δt = 5 °C'],['Q = 8400 Дж, m = 1 кг, Δt = 2','c = 4200'],['0,5 кг води, 10 °C','21 000 Дж']]},
+QZ(['Q = 4000 Дж, m = 2 кг, Δt = 5 °C. c?',['400 Дж/(кг·°C)','40 Дж/(кг·°C)','4000'],'4000 : (2·5).'],['Нагріли 1 кг води на 2 °C. Q?',['8400 Дж','840 Дж','4200 Дж'],'4200·1·2.']),
+{k:'order',items:['записати умову','знайти Δt','вибрати формулу','підставити','обчислити й записати відповідь']}],
+more:[mq('m = 2 кг води, Δt = 3 °C. Q =','25 200 Дж','2520 Дж','12 600 Дж'),
+mq('Q = cmΔt → m =','Q : (cΔt)','Q · c · Δt','cΔt : Q'),
+mq('Δt = 90 − 20 =','70 °C','110 °C','−70 °C'),
+mq('0,2 кг у кг:','0,2','2','0,02'),
+mq('c = 500, m = 2, Δt = 10. Q =','10 000 Дж','1000 Дж','100 Дж'),
+mq('Охолодження: Q — це…','теплота, яку тіло віддає','теплота, яку тіло отримує','нуль'),
+mq('Більша c → потрібно більше теплоти для…','того самого нагрівання','охолодження','змін маси'),
+mq('1 кДж =','1000 Дж','100 Дж','10 Дж')],
+sum:'<b>Q = cmΔt</b>; <b>Δt = t~2~ − t~1~</b>; перед розрахунком — <b>СІ</b>.',
+words:[['ЗАДАЧА','теплова'],['ФОРМУЛА','Q'],['НАГРІВАННЯ','процес'],['ВОДА','c велика'],['АЛЮМІНІЙ','метал'],['ДЖОУЛЬ','одиниця'],['ВІДПОВІДЬ','результат']]});
+
+L(26,{par:'§ 17',
+goals:['сформулювати рівняння теплового балансу','застосовувати його до задач'],
+th:`${dfn('<b>Рівняння теплового балансу.</b> У системі тіл, яка не одержує та не віддає енергію, а внутрішня енергія тіл системи змінюється тільки внаслідок теплопередачі, загальна кількість теплоти, віддана одними тілами системи (Q~–~), дорівнює загальній кількості теплоти, одержаної іншими тілами цієї системи (Q~+~): <b>Q~1~ + Q~2~ + … + Q~n~ = Q~1~′ + Q~2~′ + … + Q~k~′</b>.')}
+<p>Процес теплообміну зрештою приводить до стану теплової рівноваги, тобто температури всіх тіл системи стають однаковими.</p>
+${rl(['Приклад','<p>Змішали 1 кг води при 80 °C і 3 кг при 20 °C. Рівняння: c·1·(80 − t) = c·3·(t − 20); 80 − t = 3t − 60; t = 35 °C.</p>'])}`,
+acts:[
+{k:'match',pairs:[['Q віддана','= Q отримана'],['теплова рівновага','однакові температури'],['замкнена теплова система','не обмінюється енергією ззовні'],['t суміші','між початковими']]},
+QZ(['1 кг води при 80 °C змішали з 3 кг води при 20 °C. Температура суміші?',['35 °C','50 °C','60 °C'],'80 − t = 3(t − 20).'],['Чи залежить рівняння балансу від c, якщо вода з водою?',['ні, c скорочується','так, завжди','лише при t > 50'],'Однакова речовина.']),
+{k:'order',items:['записати Q віддану гарячим тілом','записати Q отриману холодним тілом','прирівняти','розв’язати рівняння відносно t']}],
+more:[mq('Рівняння теплового балансу:','Q віддана = Q отримана','Q віддана > Q отримана','Q = 0 завжди'),
+mq('Кінцевий стан — теплова…','рівновага','нерівновага','розбіжність'),
+mq('Температура суміші води…','між початковими температурами','менша за обидві','більша за обидві'),
+mq('Рівні маси води: 20 °C і 60 °C. t =','40 °C','80 °C','30 °C'),
+mq('Гаряче тіло…','віддає теплоту','отримує теплоту','не обмінюється'),
+mq('Холодне тіло…','отримує теплоту','віддає теплоту','не змінюється'),
+mq('Баланс діє, якщо система…','не обмінюється енергією ззовні','обмінюється енергією ззовні','стискається'),
+mq('Після теплообміну температури тіл…','однакові','різні','нульові')],
+sum:'<b>Q~віддана~ = Q~отримана~</b>; теплообмін завершується <b>тепловою рівновагою</b> (однакові температури).',
+words:[['БАЛАНС','тепловий'],['РІВНОВАГА','кінцевий стан'],['СУМІШ','нова температура'],['ГАРЯЧЕ','віддає теплоту'],['ХОЛОДНЕ','отримує теплоту'],['РІВНЯННЯ','балансу'],['ТЕПЛООБМІН','процес']]});
+
+L(27,{par:'Лабораторна робота № 3',
+goals:['вивчити тепловий баланс при змішуванні води різної температури','порівняти віддану й отриману теплоту'],
+th:`${dfn('<b>Лабораторна робота № 3 «Вивчення теплового балансу за умови змішування води різної температури».</b> Мета — виміряти кількості теплоти, віддану гарячою та отриману холодною водою, і порівняти їх.')}
+${rl(['Хід роботи','<p>1) Виміряйте масу холодної води m~1~ та її температуру t~1~. 2) Налийте гарячу воду масою m~2~, виміряйте t~2~. 3) Змішайте, виміряйте температуру суміші θ. 4) Q~отр~ = cm~1~(θ − t~1~); Q~відд~ = cm~2~(t~2~ − θ). 5) Порівняйте.</p>'])}
+${tb(['m~1~, кг','t~1~, °C','m~2~, кг','t~2~, °C','θ, °C','Q~отр~, Дж','Q~відд~, Дж'],[['…','…','…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['виміряти масу і температуру холодної води','виміряти масу і температуру гарячої води','змішати й виміряти температуру суміші','обчислити Q отриману й віддану','порівняти']},
+QZ(['Q відд = 4200 Дж, Q отр = 3900 Дж. Висновок?',['значення близькі, різниця — втрати теплоти','закон хибний','відповіді немає'],'Частина тепла йде в навколишнє середовище.'],['Чим вимірюють температуру?',['термометром','динамометром','лінійкою'],'Термометр.']),
+{k:'match',pairs:[['термометр','температура'],['терези чи мензурка','маса води'],['θ','температура суміші'],['Q = cmΔt','кількість теплоти']]}],
+more:[mq('Мета роботи № 3:','вивчити тепловий баланс','виміряти густину','виміряти тиск'),
+mq('Q отримана:','cm1(θ − t1)','cm2(t2 − θ)','c(m1 + m2)'),
+mq('Q віддана:','cm2(t2 − θ)','cm1(θ − t1)','mc'),
+mq('Різницю Q відд і Q отр пояснюють…','втратами теплоти','хибністю закону','похибкою закону'),
+mq('Температуру вимірюють…','термометром','лінійкою','секундоміром'),
+mq('Воду змішують і чекають…','теплової рівноваги','кипіння','замерзання'),
+mq('θ лежить…','між t1 і t2','нижче t1','вище t2'),
+mq('Результати записують…','у таблицю','не записують','лише усно')],
+sum:'<b>Q~відд~ ≈ Q~отр~</b>; невелика різниця — <b>втрати теплоти</b>; температуру суміші вимірюють після <b>теплової рівноваги</b>.',
+words:[['ТЕРМОМЕТР','вимірює t'],['КАЛОРИМЕТР','посудина'],['ГАРЯЧА','вода'],['ХОЛОДНА','вода'],['СУМІШ','результат'],['БАЛАНС','перевіряємо'],['ВТРАТИ','теплоти']]});
+
+L(28,{par:'Лабораторна робота № 4',
+goals:['визначити питому теплоємність речовини','порівняти її з табличним значенням'],
+th:`${dfn('<b>Лабораторна робота № 4 «Визначення питомої теплоємності речовини».</b> Мета — визначити c металевого тіла за рівнянням теплового балансу.')}
+${rl(['Хід роботи','<p>1) Виміряйте масу m~т~ металевого тіла та нагрійте його в киплячій воді (t~т~ = 100 °C). 2) У калориметр налийте воду масою m~в~ при t~в~. 3) Занурте тіло, виміряйте θ. 4) c~т~m~т~(t~т~ − θ) = c~в~m~в~(θ − t~в~); звідси <b>c~т~ = {c~в~m~в~(θ − t~в~)|m~т~(t~т~ − θ)}</b>.</p>'])}
+${tb(['m~т~, кг','t~т~, °C','m~в~, кг','t~в~, °C','θ, °C','c~т~, Дж/(кг·°C)'],[['…','…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['виміряти масу тіла й нагріти його','налити воду в калориметр, виміряти t','занурити тіло у воду','виміряти θ','обчислити c за рівнянням балансу']},
+QZ(['Рівняння для c тіла?',['c т m т (t т − θ) = c в m в (θ − t в)','c т = m т','c т = θ'],'Віддана тілом теплота = отримана водою.'],['Чому потрібен калориметр?',['щоб зменшити втрати теплоти','щоб нагріти воду','щоб змінити масу'],'Теплоізоляція.']),
+{k:'match',pairs:[['калориметр','зменшує втрати теплоти'],['θ','температура суміші'],['c води','4200'],['рівняння теплового балансу','основа розрахунку']]}],
+more:[mq('Мета роботи № 4:','визначити питому теплоємність','виміряти густину','виміряти силу'),
+mq('Тіло нагрівають у…','киплячій воді','холодній воді','повітрі'),
+mq('Температура нагрітого тіла:','≈ 100 °C','0 °C','20 °C'),
+mq('Калориметр потрібен, щоб…','зменшити втрати теплоти','нагріти тіло','збільшити масу'),
+mq('Основа розрахунку:','рівняння теплового балансу','закон Гука','закон Паскаля'),
+mq('c води:','4200 Дж/(кг·°C)','420','42'),
+mq('Масу вимірюють…','терезами','термометром','лінійкою'),
+mq('Одиниця c:','Дж/(кг·°C)','Дж','Вт')],
+sum:'<b>c~т~ = c~в~m~в~(θ − t~в~) : [m~т~(t~т~ − θ)]</b>; <b>калориметр</b> зменшує втрати теплоти.',
+words:[['КАЛОРИМЕТР','посудина'],['ТЕРМОМЕТР','вимірює'],['МЕТАЛ','досліджуване тіло'],['ТЕПЛОЄМНІСТЬ','питома'],['ВОДА','c відома'],['БАЛАНС','рівняння'],['ТЕРЕЗИ','маса']]});
+
+L(29,{par:'Узагальнення. Захист проєктів',pool:[18,19,20,21,22,23,24,25,26],
+goals:['систематизувати знання про температуру, внутрішню енергію й теплопередачу','представити проєкти'],
+th:`${dfn('<b>Узагальнення та систематизація знань.</b> Температура, теплове розширення, внутрішня енергія, види теплопередачі, Q = cmΔt, тепловий баланс.')}
+<p>Захист проєктів: «Теплоізоляція будинків», «Теплопередача навколо нас».</p>`});
+
+L(30,{par:'Комплексна підсумкова робота № 3',pool:[18,19,20,21,22,23,24,25,26],
+goals:['перевірити знання з теми «Температура. Внутрішня енергія. Теплопередача»'],
+th:`${dfn('<b>Комплексна підсумкова робота № 3</b> із теми «Температура. Внутрішня енергія. Теплопередача».')}
+${nt('Повторіть § 10–17.')}`});
+
+/* ===== ТЕМА 4. Зміна агрегатного стану речовини. Теплові двигуни ===== */
+L(31,{par:'§ 18',
+goals:['розрізняти агрегатні стани речовини','пояснити їх через рух і взаємодію частинок'],
+th:`${dfn('Майже будь-яка речовина може існувати в трьох агрегатних станах: <b>твердому</b>, <b>рідкому</b> і <b>газоподібному</b>. Змінюються взаємне розташування частинок речовини, характер їхнього руху та взаємодії.')}
+${tb(['Стан','Рух частинок'],[['твердий','коливаються біля своїх положень рівноваги'],['рідкий','коливаються біля положень рівноваги, час від часу перестрибуючи'],['газоподібний','рухаються в довільних напрямках від зіткнення до зіткнення']])}
+<p>Четвертий агрегатний стан — <b>плазма</b> (частково або повністю йонізований газ). <b>Наноматеріали</b> — матеріали, штучно створені з використанням нанооб’єктів (менших від 100 нм).</p>`,
+acts:[
+{k:'match',pairs:[['твердий','коливаються біля положень рівноваги'],['рідкий','перестрибують між положеннями'],['газ','рух між зіткненнями'],['плазма','йонізований газ']]},
+{k:'sort',buckets:['Твердий','Рідкий','Газоподібний'],items:[['лід',0],['сталь',0],['вода',1],['олія',1],['пара',2],['кисень',2]]},
+QZ(['Що таке плазма?',['частково або повністю йонізований газ','твердий стан','рідина'],'Четвертий агрегатний стан.'])],
+more:[mq('Агрегатних станів (основних)…','три','два','п’ять'),
+mq('У твердому тілі частинки…','коливаються біля положень рівноваги','вільно рухаються','нерухомі'),
+mq('У газі частинки рухаються…','в довільних напрямках','лише коливаються','лише обертаються'),
+mq('Лід — це стан…','твердий','рідкий','газоподібний'),
+mq('Водяна пара — це стан…','газоподібний','твердий','рідкий'),
+mq('Плазма — це…','йонізований газ','пара','тверде тіло'),
+mq('Наноматеріали містять об’єкти менші за…','100 нм','1 м','1 см'),
+mq('У рідині частинки час від часу…','перестрибують','застигають','зникають')],
+sum:'<b>Агрегатні стани</b>: твердий, рідкий, газоподібний (+ <b>плазма</b>); відрізняються розташуванням і рухом частинок.',
+words:[['ТВЕРДИЙ','стан'],['РІДКИЙ','стан'],['ГАЗ','стан'],['ПЛАЗМА','йонізований газ'],['ЧАСТИНКИ','рухаються'],['СТАН','агрегатний'],['НАНОМАТЕРІАЛ','створений штучно']]});
+
+L(32,{par:'§ 19',
+goals:['пояснити плавлення та кристалізацію','читати графік плавлення'],
+th:`${dfn('<b>Плавлення</b> — процес переходу речовини з твердого стану в рідкий. <b>Кристалізація</b> — процес переходу речовини з рідкого стану в твердий кристалічний.')}
+<p>Під час плавлення та кристалізації температура речовини не змінюється. Температура плавлення речовини дорівнює температурі її кристалізації. Під час плавлення речовина має отримувати енергію, а під час кристалізації — віддавати. Під час плавлення внутрішня енергія збільшується, під час кристалізації — зменшується.</p>
+${tb(['Речовина','t~пл~, °C'],[['лід','0'],['олово','232'],['свинець','327'],['залізо','1539'],['ртуть','−39']])}`,
+acts:[
+{k:'match',pairs:[['плавлення','тверде → рідке'],['кристалізація','рідке → тверде'],['t плавлення = t кристалізації','для даної речовини'],['під час плавлення t','не змінюється']]},
+{k:'sort',buckets:['Поглинає енергію','Віддає енергію'],items:[['плавлення льоду',0],['плавлення олова',0],['замерзання води',1],['кристалізація свинцю',1]]},
+QZ(['Як змінюється температура під час плавлення кристалічного тіла?',['не змінюється','зростає','спадає'],'Так сказано в підручнику.'])],
+more:[mq('Плавлення — перехід…','з твердого в рідкий','з рідкого в газ','з газу в рідину'),
+mq('Кристалізація — перехід…','з рідкого в твердий','з твердого в газ','з газу в рідину'),
+mq('Під час плавлення температура…','стала','зростає','спадає'),
+mq('t плавлення льоду:','0 °C','100 °C','−39 °C'),
+mq('Під час плавлення тіло…','отримує енергію','віддає енергію','не обмінюється'),
+mq('Під час кристалізації внутрішня енергія…','зменшується','збільшується','стала'),
+mq('Температура плавлення дорівнює температурі…','кристалізації','кипіння','випаровування'),
+mq('Ртуть при −39 °C…','кристалізується','кипить','випаровується')],
+sum:'<b>Плавлення</b> — поглинання енергії; <b>кристалізація</b> — віддавання; під час обох процесів <b>t не змінюється</b>; t~пл~ = t~крист~.',
+words:[['ПЛАВЛЕННЯ','тверде в рідке'],['КРИСТАЛІЗАЦІЯ','рідке в тверде'],['ЛІД','плавиться при нулі'],['ОЛОВО','метал'],['ЗАМЕРЗАННЯ','кристалізація'],['ГРАФІК','плавлення'],['ТЕМПЕРАТУРА','стала']]});
+
+L(33,{par:'§ 20',
+goals:['пояснити питому теплоту плавлення','обчислювати теплоту плавлення'],
+th:`${dfn('<b>Питома теплота плавлення λ</b> — фізична величина, що характеризує кристалічну речовину й дорівнює кількості теплоти, яку необхідно передати 1 кг цієї речовини, взятої у твердому стані, щоб за температури плавлення повністю перетворити її на рідину: <b>λ = {Q|m}</b>, [λ] = Дж/кг.')}
+<p>Кількість теплоти: <b>Q = λm</b>. Під час кристалізації виділяється така сама кількість теплоти. Питома теплота плавлення показує, на скільки за температури плавлення внутрішня енергія 1 кг речовини в рідкому стані більша за внутрішню енергію 1 кг цієї речовини у твердому стані; вона різна в різних речовин.</p>
+${tb(['Речовина','λ, кДж/кг'],[['лід','330'],['олово','59'],['залізо','270'],['свинець','25']])}`,
+acts:[
+{k:'match',pairs:[['Q = λm','теплота плавлення'],['λ','питома теплота плавлення'],['Дж/кг','одиниця λ'],['λ льоду','≈ 330 кДж/кг']]},
+QZ(['Скільки теплоти потрібно для плавлення 2 кг льоду при 0 °C? (λ = 330 кДж/кг)',['660 кДж','165 кДж','332 кДж'],'330·2.'],['Скільки теплоти виділиться під час кристалізації 1 кг води при 0 °C?',['330 кДж','0','33 кДж'],'Стільки ж, скільки поглинається при плавленні.']),
+{k:'order',items:['нагріти лід до 0 °C','розплавити лід при 0 °C','нагріти воду від 0 до 100 °C']}],
+more:[mq('Питома теплота плавлення:','Q : m','Q · m','m : Q'),
+mq('Одиниця λ:','Дж/кг','Дж','Вт'),
+mq('Теплота плавлення:','Q = λm','Q = cmΔt','Q = qm'),
+mq('λ = 330 кДж/кг, m = 3 кг. Q =','990 кДж','110 кДж','333 кДж'),
+mq('У різних речовин λ…','різна','однакова','нульова'),
+mq('Під час кристалізації теплота…','виділяється','поглинається','не змінюється'),
+mq('Для плавлення тіло має бути нагріте до…','температури плавлення','100 °C завжди','0 К'),
+mq('Q = 500 кДж, λ = 250 кДж/кг. m =','2 кг','125 000 кг','0,5 кг')],
+sum:'<b>Q = λm</b>; <b>λ = Q : m</b>, [Дж/кг]; плавлення — теплота <b>поглинається</b>, кристалізація — <b>виділяється</b>.',
+words:[['ТЕПЛОТА','плавлення'],['ПИТОМА','величина'],['ЛЯМБДА','позначення'],['ЛІД','речовина'],['КРИСТАЛ','тверде тіло'],['ПЛАВЛЕННЯ','процес'],['МАСА','m']]});
+
+L(34,{par:'Лабораторна робота № 5',
+goals:['визначити питому теплоту плавлення льоду','порівняти її з табличним значенням'],
+th:`${dfn('<b>Лабораторна робота № 5 «Визначення питомої теплоти плавлення льоду».</b> Мета — визначити λ льоду за рівнянням теплового балансу: <b>λ = {c~в~m~в~(t~в~ − θ)|m~л~} − c~в~(θ − 0)</b>.')}
+${rl(['Хід роботи','<p>1) Налийте у калориметр воду масою m~в~, виміряйте t~в~. 2) Покладіть шматочки льоду при 0 °C масою m~л~ (визначте з різниці мас). 3) Коли лід розплавиться, виміряйте θ. 4) Складіть рівняння балансу й обчисліть λ.</p>'])}
+${tb(['m~в~, кг','t~в~, °C','m~л~, кг','θ, °C','λ, кДж/кг'],[['…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['налити гарячу воду в калориметр, виміряти t','додати лід при 0 °C','дочекатися повного плавлення, виміряти θ','скласти рівняння теплового балансу','обчислити λ']},
+QZ(['Для чого лід перед дослідом витирають від води?',['щоб не вносити додаткової маси води','для краси','щоб лід розтанув'],'Інакше маса льоду визначається неточно.'],['Теплоту віддає…',['тепла вода','лід','повітря'],'Вода охолоджується.']),
+{k:'match',pairs:[['калориметр','втрати менші'],['лід при 0 °C','плавиться при нулі'],['рівняння балансу','основа розрахунку'],['λ','результат']]}],
+more:[mq('Мета роботи № 5:','визначити λ льоду','визначити c','визначити густину'),
+mq('Температура льоду на початку:','0 °C','20 °C','−20 °C'),
+mq('Теплоту віддає…','вода в калориметрі','лід','термометр'),
+mq('Теплоту поглинає…','лід (на плавлення й нагрівання)','калориметр лише','повітря'),
+mq('Основа розрахунку:','рівняння балансу','закон Гука','закон Архімеда'),
+mq('Табличне λ льоду:','≈ 330 кДж/кг','33 кДж/кг','3300 кДж/кг'),
+mq('Різниця з таблицею — через…','втрати теплоти','хибний закон','магнітне поле'),
+mq('Результати записують…','у таблицю','не записують','лише усно')],
+sum:'Тепла вода <b>віддає</b> теплоту, лід <b>плавиться й нагрівається</b>; <b>λ</b> знаходять з рівняння <b>балансу</b>.',
+words:[['ЛІД','досліджується'],['КАЛОРИМЕТР','посудина'],['ТЕРМОМЕТР','вимірює'],['ПЛАВЛЕННЯ','процес'],['ВОДА','гріє лід'],['БАЛАНС','рівняння'],['МАСА','вимірюють']]});
+
+L(35,{par:'§ 21',
+goals:['розрізняти випаровування, кипіння й конденсацію','пояснити, від чого залежить швидкість випаровування'],
+th:`${dfn('<b>Пароутворення</b> — процес переходу речовини з рідкого стану в газоподібний (енергія поглинається). <b>Конденсація</b> — процес переходу речовини з газоподібного стану в рідкий (енергія виділяється).')}
+${dfn('<b>Випаровування</b> — це процес пароутворення з вільної поверхні рідини. Може відбуватися за будь-якої температури.')}
+<p>Швидкість випаровування зростає зі збільшенням температури рідини, зі збільшенням площі вільної поверхні, через рух повітря поблизу вільної поверхні; залежить від роду рідини: чим менші сили міжмолекулярної взаємодії в рідині, тим швидше її випаровування.</p>
+${dfn('<b>Кипіння</b> — це процес пароутворення, що відбувається в усьому об’ємі рідини й супроводжується утворенням і зростанням бульбашок пари. Температура рідини під час кипіння не змінюється, оскільки вся надана енергія витрачається на розрив міжмолекулярних зв’язків.')}
+<p>Температура кипіння залежить від роду рідини та зовнішнього тиску: якщо p ↑, то t~кип~ ↑.</p>`,
+acts:[
+{k:'match',pairs:[['випаровування','з вільної поверхні за будь-якої t'],['кипіння','в усьому об’ємі'],['конденсація','пара → рідина'],['пароутворення','рідина → пара']]},
+{k:'sort',buckets:['Швидкість випаровування зростає','Не впливає'],items:[['вища температура',0],['більша площа поверхні',0],['вітер',0],['колір посудини',1]]},
+QZ(['Як змінюється температура рідини під час кипіння?',['не змінюється','зростає','спадає'],'Енергія йде на розрив зв’язків.'],['Як залежить t кипіння від зовнішнього тиску?',['зростає зі зростанням тиску','спадає зі зростанням тиску','не залежить'],'Так сказано в підручнику.'])],
+more:[mq('Випаровування відбувається…','за будь-якої температури','лише при 100 °C','лише при 0 °C'),
+mq('Кипіння відбувається…','в усьому об’ємі рідини','лише з поверхні','лише на дні'),
+mq('Під час кипіння температура…','стала','зростає','спадає'),
+mq('Конденсація — перехід…','газ → рідина','рідина → газ','тверде → газ'),
+mq('Швидкість випаровування збільшується при…','підвищенні температури','зменшенні поверхні','відсутності вітру'),
+mq('Чим менші сили взаємодії між молекулами, тим випаровування…','швидше','повільніше','відсутнє'),
+mq('Під час конденсації енергія…','виділяється','поглинається','стала'),
+mq('Збільшення зовнішнього тиску t кипіння…','збільшує','зменшує','не змінює')],
+sum:'<b>Випаровування</b> — з поверхні за будь-якої t; <b>кипіння</b> — в усьому об’ємі, t стала; <b>конденсація</b> — перехід пари в рідину.',
+words:[['КИПІННЯ','в усьому об’ємі'],['ВИПАРОВУВАННЯ','з поверхні'],['КОНДЕНСАЦІЯ','пара в рідину'],['ПАРА','газоподібний стан'],['БУЛЬБАШКА','при кипінні'],['ТИСК','впливає на кипіння'],['РІДИНА','випаровується']]});
+
+L(36,{par:'§ 22',
+goals:['пояснити питому теплоту пароутворення','обчислювати теплоту пароутворення'],
+th:`${dfn('<b>Питома теплота пароутворення r</b> — фізична величина, що характеризує певну речовину й дорівнює кількості теплоти, яку необхідно передати рідині масою 1 кг, щоб за незмінної температури перетворити її на пару: <b>r = {Q|m}</b>, [r] = Дж/кг.')}
+<p>Кількість теплоти: <b>Q = rm</b>. Кількість теплоти, яка необхідна для перетворення рідини на пару, дорівнює кількості теплоти, яку виділяє ця пара, конденсуючись.</p>
+${tb(['Речовина','r, МДж/кг'],[['вода','2,3'],['спирт','0,9'],['ртуть','0,3']])}`,
+acts:[
+{k:'match',pairs:[['Q = rm','теплота пароутворення'],['r','питома теплота пароутворення'],['Дж/кг','одиниця r'],['конденсація','виділяється стільки ж теплоти']]},
+QZ(['Скільки теплоти потрібно для випаровування 2 кг води при 100 °C? (r = 2,3 МДж/кг)',['4,6 МДж','1,15 МДж','2,3 МДж'],'2,3·2.'],['Скільки виділиться при конденсації 1 кг водяної пари при 100 °C?',['2,3 МДж','0','230 кДж'],'Стільки ж, скільки поглинається.']),
+{k:'order',items:['нагріти воду до 100 °C','довести до кипіння — вода кипить при 100 °C','випарувати воду','конденсація — пара віддає теплоту']}],
+more:[mq('Питома теплота пароутворення:','Q : m','Q · m','m : Q'),
+mq('Q = rm. Одиниця r:','Дж/кг','Дж','кг'),
+mq('r води приблизно…','2,3 МДж/кг','23 МДж/кг','0,23 МДж/кг'),
+mq('r = 0,9 МДж/кг, m = 2 кг. Q =','1,8 МДж','0,45 МДж','2,9 МДж'),
+mq('Конденсація пари виділяє…','стільки ж теплоти, скільки пароутворення поглинає','нуль','більше'),
+mq('Під час пароутворення t рідини…','стала','зростає','спадає'),
+mq('Опік парою сильніший, бо…','при конденсації виділяється багато теплоти','пара холодна','пара важка'),
+mq('Q = 3 МДж, r = 1,5 МДж/кг. m =','2 кг','4,5 кг','0,5 кг')],
+sum:'<b>Q = rm</b>; <b>r = Q : m</b>, [Дж/кг]; при конденсації виділяється <b>стільки ж</b> теплоти, скільки поглинається при пароутворенні.',
+words:[['ПАРОУТВОРЕННЯ','перехід у пару'],['ПИТОМА','теплота'],['КИПІННЯ','процес'],['ВОДА','має велику r'],['СПИРТ','випаровується швидко'],['ПАРА','газоподібна'],['ТЕПЛОТА','Q']]});
+
+L(37,{par:'§ 23',
+goals:['пояснити питому теплоту згоряння палива','обчислювати ККД нагрівника'],
+th:`${dfn('Хімічна реакція горіння палива відбувається з виділенням певної кількості теплоти Q. <b>Питома теплота згоряння палива q</b> — фізична величина, що характеризує теплотворну здатність палива й дорівнює кількості теплоти, яка виділяється в процесі повного згоряння 1 кг цього палива: <b>q = {Q|m}</b>, [q] = Дж/кг. Звідси <b>Q = qm</b>.')}
+${dfn('<b>Коефіцієнт корисної дії (ККД) нагрівника</b> — фізична величина, яка характеризує ефективність нагрівника й дорівнює відношенню корисно спожитої теплоти до всієї теплоти, яка може бути виділена під час повного згоряння палива: <b>η = {Q~кор~|Q~повна~}</b>.')}
+${tb(['Паливо','q, МДж/кг'],[['дрова','10'],['вугілля','27'],['гас','46'],['бензин','46'],['природний газ','44']])}`,
+acts:[
+{k:'match',pairs:[['Q = qm','теплота згоряння палива'],['q','питома теплота згоряння'],['Дж/кг','одиниця q'],['η = Q кор : Q повна','ККД нагрівника']]},
+QZ(['Скільки теплоти виділить 2 кг вугілля? (q = 27 МДж/кг)',['54 МДж','13,5 МДж','29 МДж'],'27·2.'],['Q кор = 20 МДж, Q повна = 50 МДж. ККД?',['40 %','250 %','2,5 %'],'20 : 50.']),
+{k:'order',items:['дрова','вугілля','природний газ','гас'],note:'від найменшої до найбільшої q'}],
+more:[mq('Питома теплота згоряння палива:','Q : m','Q · m','m : Q'),
+mq('Q = qm. q = 46 МДж/кг, m = 3 кг. Q =','138 МДж','15 МДж','49 МДж'),
+mq('Одиниця q:','Дж/кг','Дж','Вт'),
+mq('ККД нагрівника:','Q кор : Q повна','Q повна : Q кор','Q кор · Q повна'),
+mq('ККД нагрівника…','менший за 100 %','більший за 100 %','дорівнює 200 %'),
+mq('Більша q → паливо…','краще горить, виділяє більше тепла','гірше','нічого'),
+mq('Корисна теплота — та, що…','іде на нагрівання потрібного тіла','втрачається','йде у повітря'),
+mq('Повна теплота — та, що…','виділяється при повному згорянні палива','корисна','відсутня')],
+sum:'<b>Q = qm</b>; <b>η = Q~кор~ : Q~повна~</b>; ККД нагрівника завжди <b>менший за 100 %</b>.',
+words:[['ПАЛИВО','горить'],['ВУГІЛЛЯ','паливо'],['БЕНЗИН','паливо'],['ГАЗ','паливо'],['НАГРІВНИК','має ККД'],['ТЕПЛОТА','згоряння'],['ГОРІННЯ','реакція']]});
+
+L(38,{par:'Розв’язування задач',
+goals:['розв’язувати задачі на фазові переходи й згоряння палива'],
+th:`${dfn('<b>Формули:</b> Q = cmΔt; Q = λm; Q = rm; Q = qm; η = {Q~кор~|Q~повна~}.')}
+${rl(['Задача 1','<p>Скільки теплоти потрібно, щоб 2 кг льоду при 0 °C розплавити, а воду нагріти до 20 °C? Q~1~ = 330 000·2 = 660 000 Дж; Q~2~ = 4200·2·20 = 168 000 Дж; Q = 828 000 Дж.</p>'],['Задача 2','<p>Скільки гасу спалили, якщо виділилось 92 МДж (q = 46 МДж/кг)? m = 92 : 46 = 2 кг.</p>'])}`,
+acts:[
+{k:'match',pairs:[['2 кг льоду розплавити','660 кДж'],['2 кг води на 20 °C','168 кДж'],['92 МДж, q = 46 МДж/кг','m = 2 кг'],['1 кг води випарити','2,3 МДж']]},
+QZ(['Q = λm. m = 0,5 кг, λ = 330 кДж/кг. Q?',['165 кДж','660 кДж','330 кДж'],'0,5·330.'],['ККД нагрівника 40 %, повна теплота 50 МДж. Корисна?',['20 МДж','125 МДж','2 МДж'],'0,4·50.']),
+{k:'order',items:['записати всі процеси','обчислити Q для кожного процесу','підсумувати Q','записати відповідь']}],
+more:[mq('Q = rm. r = 2 МДж/кг, m = 3 кг. Q =','6 МДж','1,5 МДж','5 МДж'),
+mq('Q = qm. Q = 60 МДж, q = 30 МДж/кг. m =','2 кг','90 кг','0,5 кг'),
+mq('1 МДж =','1 000 000 Дж','1000 Дж','100 Дж'),
+mq('Для процесу плавлення Q =','λm','cmΔt','rm'),
+mq('Для кипіння Q =','rm','λm','qm'),
+mq('Під час нагрівання без фазового переходу Q =','cmΔt','λm','rm'),
+mq('η = 30 %, Q повна = 100 кДж. Q кор =','30 кДж','333 кДж','3 кДж'),
+mq('Усі проміжні кількості теплоти слід…','додавати','множити','ділити')],
+sum:'<b>Q = cmΔt</b>, <b>λm</b>, <b>rm</b>, <b>qm</b>; для складних процесів <b>додаємо</b> теплоти всіх етапів.',
+words:[['ЗАДАЧА','на фазові переходи'],['ПЛАВЛЕННЯ','процес'],['ПАРОУТВОРЕННЯ','процес'],['ПАЛИВО','джерело теплоти'],['ТЕПЛОТА','Q'],['ЕТАП','складова процесу'],['ВІДПОВІДЬ','результат']]});
+
+L(39,{par:'§ 24',
+goals:['пояснити принцип дії теплового двигуна','обчислювати ККД теплового двигуна'],
+th:`${dfn('<b>Тепловий двигун</b> — це машина, яка працює циклічно й перетворює енергію палива на механічну енергію.')}
+<p><b>Принцип роботи:</b> робоче тіло одержує від нагрівника певну кількість теплоти Q~1~; виконує механічну роботу A; передає холодильнику деяку кількість теплоти Q~2~.</p>
+${dfn('<b>Коефіцієнт корисної дії теплового двигуна</b> — фізична величина, що характеризує економічність теплового двигуна й показує, яка частина всієї енергії (Q~повна~), що «запасена» в паливі, витрачається на виконання корисної роботи (A~кор~): <b>η = {A~кор~|Q~повна~} · 100 %</b>.')}`,
+acts:[
+{k:'order',items:['нагрівник передає теплоту Q1 робочому тілу','робоче тіло виконує роботу A','робоче тіло віддає Q2 холодильнику']},
+{k:'match',pairs:[['нагрівник','передає Q1'],['робоче тіло','виконує роботу'],['холодильник','отримує Q2'],['η','A кор : Q повна']]},
+QZ(['Q1 = 400 МДж, A = 100 МДж. ККД?',['25 %','400 %','4 %'],'100 : 400.'],['Чи може ККД теплового двигуна бути 100 %?',['ні','так','іноді'],'Завжди є втрати.'])],
+more:[mq('Тепловий двигун — машина, що…','перетворює енергію палива на механічну','створює енергію','нагріває воду'),
+mq('Робоче тіло одержує теплоту від…','нагрівника','холодильника','повітря'),
+mq('Робоче тіло віддає частину теплоти…','холодильнику','нагрівнику','корисній роботі'),
+mq('ККД двигуна:','A кор : Q повна · 100 %','Q повна : A кор','A кор · Q повна'),
+mq('A = 30 МДж, Q1 = 100 МДж. η =','30 %','333 %','3 %'),
+mq('ККД теплових двигунів…','менший за 100 %','дорівнює 100 %','більший за 100 %'),
+mq('Двигун працює…','циклічно','лише один раз','без палива'),
+mq('Корисна робота — це робота…','яку нам потрібно виконати','втрачена','тертя')],
+sum:'<b>Тепловий двигун</b>: нагрівник → <b>Q~1~</b> → робоче тіло виконує <b>A</b> → <b>Q~2~</b> холодильнику; <b>η = A~кор~ : Q~повна~</b> < 100 %.',
+words:[['ДВИГУН','тепловий'],['НАГРІВНИК','дає Q1'],['ХОЛОДИЛЬНИК','отримує Q2'],['ЦИКЛ','повторювана робота'],['ПАЛИВО','джерело енергії'],['РОБОТА','корисна'],['ЕКОНОМІЧНІСТЬ','характеризує ККД']]});
+
+L(40,{par:'§ 25',
+goals:['розрізняти парову турбіну та чотиритактний двигун внутрішнього згоряння','назвати такти двигуна'],
+th:`${dfn('<b>Парова турбіна</b> — двигун зовнішнього згоряння. Енергія палива йде на утворення водяної пари. Пара, розширюючись, спрямовується на лопаті турбіни та обертає її, виконуючи механічну роботу. Парові турбіни встановлюють на теплових та атомних електростанціях.')}
+${dfn('<b>Чотиритактний двигун внутрішнього згоряння.</b> Паливо згоряє всередині циліндрів. Роботу виконують розпечені гази, які, розширюючись, штовхають поршень, рух якого передається колінчастому валу за допомогою шатуна.')}
+<p>Робочий цикл має чотири такти: <b>усмоктування</b>; <b>стиснення</b>; <b>робочий хід</b>; <b>випускання</b>.</p>`,
+acts:[
+{k:'order',items:['усмоктування','стиснення','робочий хід','випускання']},
+{k:'sort',buckets:['Зовнішнього згоряння','Внутрішнього згоряння'],items:[['парова турбіна',0],['двигун автомобіля',1],['бензиновий двигун',1],['турбіна ТЕС',0]]},
+QZ(['Скільки тактів у циклі чотиритактного двигуна?',['чотири','два','три'],'Усмоктування, стиснення, робочий хід, випускання.'])],
+more:[mq('Парова турбіна — двигун…','зовнішнього згоряння','внутрішнього згоряння','електричний'),
+mq('Двигун автомобіля — двигун…','внутрішнього згоряння','зовнішнього згоряння','електричний'),
+mq('Робочий хід — це такт, коли…','розпечені гази штовхають поршень','паливо стискають','випускають гази'),
+mq('Колінчастий вал з’єднаний із поршнем…','шатуном','гвинтом','блоком'),
+mq('Парові турбіни є на…','ТЕС і АЕС','вітряках','автомобілях'),
+mq('Перший такт:','усмоктування','стиснення','випускання'),
+mq('Пара, розширюючись, обертає…','лопаті турбіни','поршні','колесо'),
+mq('У двигуні внутрішнього згоряння паливо згоряє…','всередині циліндрів','у котлі','у турбіні')],
+sum:'<b>Турбіна</b> — зовнішнього згоряння; <b>ДВЗ</b> — паливо згоряє в циліндрах; <b>4 такти</b>: усмоктування, стиснення, робочий хід, випускання.',
+words:[['ТУРБІНА','обертається парою'],['ПОРШЕНЬ','у циліндрі'],['ЦИЛІНДР','камера згоряння'],['ШАТУН','передає рух'],['ТАКТ','частина циклу'],['ВАЛ','колінчастий'],['ПАРА','обертає турбіну']]});
+
+L(41,{par:'§ 26',
+goals:['пояснити роль теплоенергетики','назвати способи збереження енергетичних ресурсів'],
+th:`${dfn('<b>Теплоенергетика</b> — галузь енергетики, яка виробляє електричну енергію на теплових електростанціях (ТЕС) за допомогою теплових двигунів (парових турбін).')}
+<p>Теплові двигуни споживають паливо, забруднюють довкілля (викиди вуглекислого газу, оксидів, теплове забруднення). Способи збереження енергетичних ресурсів: підвищення ККД двигунів, утеплення будинків, енергозберігальні лампи, використання відновлюваних джерел (вітер, Сонце, вода), раціональне споживання енергії.</p>
+${nt('Енергозбереження — це економія ресурсів і охорона довкілля.')}`,
+acts:[
+{k:'sort',buckets:['Енергозбереження','Марнування енергії'],items:[['утеплення будинку',0],['енергозберігальні лампи',0],['відкриті вікна взимку при опаленні',1],['невимкнене світло в порожніх кімнатах',1]]},
+{k:'match',pairs:[['ТЕС','парові турбіни'],['відновлювані джерела','вітер, Сонце, вода'],['теплоізоляція','зменшує втрати теплоти'],['ККД двигуна','слід підвищувати']]},
+QZ(['Що належить до відновлюваних джерел енергії?',['вітер, Сонце, вода','вугілля, нафта','газ'],'Вони відновлюються.'])],
+more:[mq('Теплоенергетика виробляє електроенергію на…','ТЕС','ГЕС лише','вітряках лише'),
+mq('Теплові двигуни…','забруднюють довкілля','не мають впливу','очищають повітря'),
+mq('Відновлювані джерела:','Сонце, вітер','вугілля, нафта','природний газ'),
+mq('Енергозбереження — це…','економія ресурсів','розтрата енергії','заборона електрики'),
+mq('Утеплення будинків…','зменшує втрати теплоти','збільшує втрати','змінює колір'),
+mq('Підвищення ККД двигунів…','зменшує споживання палива','збільшує споживання','не змінює'),
+mq('Парові турбіни на ТЕС обертаються…','парою','вітром','водою'),
+mq('Енергозберігальна лампа споживає…','менше енергії','більше енергії','стільки ж')],
+sum:'<b>Теплоенергетика</b> — ТЕС із паровими турбінами; <b>збереження ресурсів</b>: підвищення ККД, утеплення, відновлювані джерела, економія.',
+words:[['ТЕПЛОЕНЕРГЕТИКА','галузь'],['ЕЛЕКТРОСТАНЦІЯ','виробляє струм'],['ПАЛИВО','ресурс'],['ВІТЕР','відновлюване джерело'],['УТЕПЛЕННЯ','зберігає тепло'],['ЕКОНОМІЯ','енергії'],['РЕСУРСИ','енергетичні']]});
+
+L(42,{par:'Узагальнення. Захист проєктів',pool:[31,32,33,35,36,37,38,39,40,41],
+goals:['систематизувати знання про зміну агрегатного стану й теплові двигуни','представити проєкти'],
+th:`${dfn('<b>Узагальнення та систематизація знань.</b> Агрегатні стани, плавлення, кристалізація, пароутворення, питомі теплоти, ККД нагрівника й теплового двигуна, ДВЗ, теплоенергетика.')}
+<p>Захист проєктів: «Теплові двигуни та довкілля», «Фазові переходи в природі».</p>`});
+
+L(43,{par:'Комплексна підсумкова робота № 4',pool:[31,32,33,35,36,37,38,39,40,41],
+goals:['перевірити знання з теми «Зміна агрегатного стану речовини. Теплові двигуни»'],
+th:`${dfn('<b>Комплексна підсумкова робота № 4</b> із теми «Зміна агрегатного стану речовини. Теплові двигуни».')}
+${nt('Повторіть § 18–26.')}`});
+
+/* ===== ТЕМА 5. Електричний заряд. Електричне поле. Електричний струм ===== */
+L(44,{par:'§ 27',
+goals:['пояснити, що таке електричний заряд','сформулювати закон збереження електричного заряду'],
+th:`${dfn('<b>Електричний заряд (q)</b> — фізична величина, яка характеризує властивість частинок і тіл вступати в електромагнітну взаємодію. [q] = Кл (кулон).')}
+<p><b>Властивості електричних зарядів:</b> 1) існують позитивні (+) і негативні (–) заряди; 2) різнойменні притягуються, однойменні відштовхуються; 3) не існують окремо від частинки; 4) є дискретними: <b>|q| = Ne</b>, де N — натуральне число, e — елементарний заряд, <b>e = 1,6 · 10^–19^ Кл</b>.</p>
+<p>Електрон — носій найменшого заряду «–», протон — носій найменшого заряду «+». <b>Електризація</b> — процес набуття фізичними тілами електричного заряду. <b>Закон збереження електричного заряду:</b> у замкненій системі алгебраїчна сума зарядів залишається сталою.</p>`,
+acts:[
+{k:'match',pairs:[['електрон','носій найменшого заряду «–»'],['протон','носій найменшого заряду «+»'],['e = 1,6·10⁻¹⁹ Кл','елементарний заряд'],['кулон','одиниця заряду']]},
+{k:'sort',buckets:['Притягуються','Відштовхуються'],items:[['+ та –',0],['– та +',0],['+ та +',1],['– та –',1]]},
+QZ(['Тіло віддало 5 електронів. Який знак його заряду?',['позитивний','негативний','нуль'],'Втратило електрони — заряд «+».'],['Закон збереження заряду: у замкненій системі сума зарядів…',['стала','зростає','зменшується'],'Заряди не створюються й не зникають.'])],
+more:[mq('Електричний заряд — характеристика…','здатності до електромагнітної взаємодії','маси','швидкості'),
+mq('Одиниця заряду:','кулон','ампер','вольт'),
+mq('Однойменні заряди…','відштовхуються','притягуються','нейтральні'),
+mq('Різнойменні заряди…','притягуються','відштовхуються','не взаємодіють'),
+mq('Елементарний заряд:','1,6·10⁻¹⁹ Кл','1 Кл','9·10⁹ Кл'),
+mq('Електрон має заряд…','негативний','позитивний','нульовий'),
+mq('Заряд тіла кратний…','елементарному заряду','1 Кл','ньютону'),
+mq('Електризація — набуття…','заряду','маси','швидкості')],
+sum:'<b>Заряд</b> q, [Кл]; різнойменні <b>притягуються</b>, однойменні <b>відштовхуються</b>; <b>|q| = Ne</b>, e = 1,6·10⁻¹⁹ Кл; сума зарядів у замкненій системі <b>стала</b>.',
+words:[['ЗАРЯД','електричний'],['ЕЛЕКТРОН','негативний'],['ПРОТОН','позитивний'],['КУЛОН','одиниця'],['ЕЛЕКТРИЗАЦІЯ','набуття заряду'],['ВЗАЄМОДІЯ','заряджених тіл'],['ДИСКРЕТНІСТЬ','заряду']]});
+
+L(45,{par:'§ 28',
+goals:['пояснити, що таке електричне поле','зображати силові лінії поля'],
+th:`${dfn('<b>Електричне поле</b> — особливий вид матерії, що існує навколо заряджених тіл або частинок і діє з певною силою на інші тіла або частинки, які мають електричний заряд.')}
+<p><b>Силові лінії</b> електричного поля починаються на позитивному заряді й закінчуються на негативному. Там, де силові лінії розташовані густіше, поле сильніше. Поле можна виявити за його дією на заряджені тіла.</p>`,
+acts:[
+{k:'match',pairs:[['електричне поле','вид матерії навколо заряду'],['силові лінії','від «+» до «–»'],['густіші лінії','сильніше поле'],['пробний заряд','виявляє поле']]},
+{k:'tf',items:[['Електричне поле існує навколо заряджених тіл.',true,'Це вид матерії.'],['Силові лінії починаються на негативному заряді.',false,'Починаються на позитивному.']]},
+QZ(['Як виявити електричне поле?',['за дією на заряджене тіло','за кольором','за масою'],'Поле діє на заряди.'])],
+more:[mq('Електричне поле — це…','вид матерії навколо заряду','речовина','тіло'),
+mq('Силові лінії починаються на…','позитивному заряді','негативному заряді','нейтральному тілі'),
+mq('Силові лінії закінчуються на…','негативному заряді','позитивному заряді','у повітрі'),
+mq('Густіші лінії означають…','сильніше поле','слабше поле','відсутність поля'),
+mq('Поле діє на…','заряджені частинки','нейтральні частинки лише','нічого'),
+mq('Поле створюють…','заряджені тіла','нейтральні тіла','магніти лише'),
+mq('Поле існує…','навколо заряду','лише у металі','лише у воді'),
+mq('Силові лінії — це…','уявні лінії','справжні нитки','пучки світла')],
+sum:'<b>Електричне поле</b> — вид матерії навколо зарядів; <b>силові лінії</b> від «+» до «–»; густіші лінії — <b>сильніше</b> поле.',
+words:[['ПОЛЕ','електричне'],['ЛІНІЯ','силова'],['ЗАРЯД','створює поле'],['МАТЕРІЯ','вид'],['СИЛА','діє на заряд'],['НАПРЯМОК','від плюса до мінуса'],['ДІЯ','поля на заряд']]});
+
+L(46,{par:'§ 29',
+goals:['пояснити механізм електризації','пояснити будову й дію електроскопа'],
+th:`${dfn('<b>Електризація</b> — процес набуття макроскопічними тілами електричного заряду через тертя, дотик або вплив (електростатична індукція).')}
+<p>Під час електризації тіло завжди одержує або віддає деяку кількість електронів: <b>q = –Ne</b> — тіло одержало N електронів; <b>q = +Ne</b> — тіло віддало N електронів. Наявні заряди перерозподіляються, а не створюються!</p>
+${dfn('<b>Заземлення</b> — технічний прийом, який дозволяє розрядити будь-яке заряджене тіло шляхом з’єднання цього тіла провідником із Землею.')}
+<p><b>Електроскоп</b> — прилад для виявлення електричного заряду (за відхиленням листочків). Електрометр — для вимірювання.</p>`,
+acts:[
+{k:'match',pairs:[['електризація тертям','скло об шовк'],['електризація дотиком','заряд передається'],['електростатична індукція','вплив зарядженого тіла'],['заземлення','розряджає тіло']]},
+QZ(['Тіло віддало електрони. Яким стало його заряд?',['позитивним','негативним','нульовим'],'Менше електронів, ніж протонів.'],['Що показує електроскоп?',['наявність електричного заряду','масу тіла','температуру'],'Листочки розходяться.']),
+{k:'sort',buckets:['Тіло одержало електрони','Тіло віддало електрони'],items:[['заряд став негативним',0],['q = −Ne',0],['заряд став позитивним',1],['q = +Ne',1]]}],
+more:[mq('Електризація — процес набуття…','заряду','маси','температури'),
+mq('Способи електризації:','тертя, дотик, вплив','лише тертя','лише нагрівання'),
+mq('Заряд створюється чи перерозподіляється?','перерозподіляється','створюється','зникає'),
+mq('Одержання електронів → заряд…','негативний','позитивний','нульовий'),
+mq('Електроскоп виявляє…','заряд','масу','тиск'),
+mq('Заземлення розряджає тіло через…','провідник до Землі','нагрівання','тертя'),
+mq('У електроскопі листочки розходяться, бо мають…','однойменні заряди','різнойменні заряди','нульовий заряд'),
+mq('Електростатична індукція — це електризація через…','вплив','дотик','тертя')],
+sum:'<b>Електризація</b> — тертям, дотиком, впливом; заряди <b>перерозподіляються</b>; <b>q = –Ne</b> (одержав електрони), <b>q = +Ne</b> (віддав); <b>електроскоп</b> виявляє заряд.',
+words:[['ЕЛЕКТРОСКОП','виявляє заряд'],['ІНДУКЦІЯ','електростатична'],['ТЕРТЯ','спосіб електризації'],['ЗАЗЕМЛЕННЯ','розряджає'],['ЛИСТОЧКИ','розходяться'],['ДОТИК','спосіб електризації'],['ЕБОНІТ','паличка']]});
+
+L(47,{par:'§ 30',
+goals:['сформулювати закон Кулона','обчислювати силу взаємодії точкових зарядів'],
+th:`${dfn('<b>Закон Кулона:</b> сила F взаємодії двох нерухомих точкових зарядів прямо пропорційна добутку модулів цих зарядів і обернено пропорційна квадрату відстані r між ними: <b>F = k{q~1~q~2~|r^2^}</b>, де <b>k = 9 · 10^9^ Н·м^2^/Кл^2^</b>.')}
+<p><b>Точковий заряд</b> — заряджене тіло, розмірами якого можна знехтувати порівняно з відстанями від нього до інших заряджених тіл, що розглядаються. Сили взаємодії двох зарядів однакові за значенням і протилежні за напрямком.</p>`,
+acts:[
+{k:'match',pairs:[['F = kq1q2/r²','закон Кулона'],['k = 9·10⁹ Н·м²/Кл²','коефіцієнт'],['відстань збільшили в 2 рази','сила зменшилась у 4 рази'],['точковий заряд','розмірами нехтуємо']]},
+QZ(['Як зміниться сила, якщо відстань збільшити вдвічі?',['зменшиться в 4 рази','зменшиться вдвічі','збільшиться вдвічі'],'F ~ 1/r².'],['Один заряд збільшили в 3 рази. Сила…',['збільшиться в 3 рази','збільшиться в 9 разів','не зміниться'],'F ~ q.']),
+{k:'tf',items:[['Сила Кулона обернено пропорційна відстані між зарядами.',false,'Квадрату відстані.'],['Сили взаємодії двох зарядів рівні за значенням.',true,'Третій закон Ньютона.']]}],
+more:[mq('Закон Кулона:','F = k q1q2 / r²','F = k q / r','F = q1 + q2'),
+mq('Сила Кулона обернено пропорційна…','квадрату відстані','відстані','масі'),
+mq('Сила Кулона прямо пропорційна…','добутку модулів зарядів','сумі зарядів','відстані'),
+mq('Точковий заряд — заряд, розміри якого…','можна знехтувати','великі','нульові'),
+mq('k дорівнює…','9·10⁹ Н·м²/Кл²','1 Н·м²/Кл²','10⁻¹⁹'),
+mq('Відстань вдвічі менша → сила…','у 4 рази більша','вдвічі більша','не змінюється'),
+mq('Сили взаємодії зарядів…','рівні за значенням','різні','нульові'),
+mq('Закон Кулона для…','нерухомих точкових зарядів','будь-яких тіл','нейтральних тіл')],
+sum:'<b>F = k·q~1~q~2~ : r²</b>, k = 9·10⁹ Н·м²/Кл²; сила <b>обернено пропорційна квадрату</b> відстані.',
+words:[['КУЛОН','закон'],['СИЛА','взаємодії'],['ВІДСТАНЬ','r'],['ТОЧКОВИЙ','заряд'],['КВАДРАТ','відстані'],['ЗАКОН','сили між зарядами'],['ДОБУТОК','зарядів']]});
+
+L(48,{par:'Розв’язування задач',
+goals:['розв’язувати задачі на закон Кулона й заряд'],
+th:`${dfn('<b>Формули:</b> F = k{q~1~q~2~|r^2^}; |q| = Ne; e = 1,6·10^–19^ Кл; k = 9·10^9^ Н·м^2^/Кл^2^.')}
+${rl(['Задача 1','<p>Два заряди по 2·10^–6^ Кл на відстані 0,2 м. F = 9·10^9^·(2·10^–6^)^2^ : 0,2^2^ = 9·10^9^·4·10^–12^ : 0,04 = 0,9 Н.</p>'],['Задача 2','<p>Тіло має надлишок 5·10^10^ електронів. Заряд: q = –Ne = –5·10^10^·1,6·10^–19^ = –8·10^–9^ Кл.</p>'])}`,
+acts:[
+{k:'match',pairs:[['q = 2·10⁻⁶ Кл, r = 0,2 м','F = 0,9 Н'],['N = 5·10¹⁰ електронів','q = −8·10⁻⁹ Кл'],['r збільшили в 3 рази','F зменшилась у 9 разів'],['q1 збільшили в 2 рази','F збільшилась у 2 рази']]},
+QZ(['Відстань між зарядами зменшили втричі. Сила?',['збільшилась у 9 разів','збільшилась у 3 рази','зменшилась у 3 рази'],'F ~ 1/r².'],['q = 3,2·10⁻¹⁹ Кл. Скільки елементарних зарядів?',['2','5','0,5'],'3,2 : 1,6 = 2.']),
+{k:'order',items:['записати умову','записати закон Кулона','підставити значення','обчислити','записати відповідь']}],
+more:[mq('1 мкКл =','10⁻⁶ Кл','10⁻³ Кл','10⁻⁹ Кл'),
+mq('1 нКл =','10⁻⁹ Кл','10⁻⁶ Кл','10⁻³ Кл'),
+mq('Відстань вдвічі більша, F…','у 4 рази менша','вдвічі менша','вдвічі більша'),
+mq('Обидва заряди ×2 → F…','у 4 рази більша','вдвічі більша','не змінюється'),
+mq('N = 10 електронів. |q| =','1,6·10⁻¹⁸ Кл','1,6·10⁻¹⁹ Кл','10 Кл'),
+mq('Заряди різнойменні → сила…','притягання','відштовхування','нульова'),
+mq('Одиниця сили Кулона:','Н','Кл','В'),
+mq('Одиниця відстані в СІ:','м','см','мм')],
+sum:'<b>F = kq~1~q~2~ : r²</b>; <b>|q| = Ne</b>; одиниці — <b>СІ</b> (Кл, м).',
+words:[['ЗАДАЧА','на закон Кулона'],['ЗАРЯД','q'],['ЕЛЕКТРОН','носій'],['СИЛА','F'],['ВІДСТАНЬ','r'],['ФОРМУЛА','закон'],['ВІДПОВІДЬ','результат']]});
+
+L(49,{par:'§ 31',
+goals:['пояснити, що таке електричний струм','пояснити електричну провідність металів'],
+th:`${dfn('<b>Електричний струм</b> — напрямлений рух заряджених частинок.')}
+<p>Умови існування електричного струму: наявність вільних заряджених частинок і електричного поля. <b>Провідники</b> — речовини, які добре проводять електричний струм (метали, графіт, водні розчини солей, кислот і лугів, плазма). <b>Діелектрики (ізолятори)</b> — речовини, які погано проводять струм (порцеляна, гума, гас, кисень).</p>
+<p>У металах вільними зарядженими частинками є <b>вільні електрони</b>.</p>`,
+acts:[
+{k:'sort',buckets:['Провідники','Діелектрики'],items:[['мідь',0],['графіт',0],['розчин солі у воді',0],['гума',1],['порцеляна',1],['гас',1]]},
+{k:'match',pairs:[['електричний струм','напрямлений рух заряджених частинок'],['умова існування струму','вільні заряди й електричне поле'],['носії заряду в металах','вільні електрони'],['діелектрик','погано проводить струм']]},
+QZ(['Які заряджені частинки створюють струм у металах?',['вільні електрони','протони','нейтрони'],'Електронна провідність.'])],
+more:[mq('Електричний струм — це…','напрямлений рух заряджених частинок','хаотичний рух','рух атомів'),
+mq('Для струму потрібні…','вільні заряди й електричне поле','лише метали','лише магніти'),
+mq('Добрий провідник:','мідь','гума','порцеляна'),
+mq('Діелектрик:','порцеляна','мідь','графіт'),
+mq('У металах струм створюють…','вільні електрони','йони','протони'),
+mq('Розчини солей…','проводять струм','не проводять','ізолюють'),
+mq('Гас, гума — це…','діелектрики','провідники','напівпровідники лише'),
+mq('Електричне поле змушує заряди…','рухатися напрямлено','зупинятися','зникати')],
+sum:'<b>Струм</b> — напрямлений рух заряджених частинок (потрібні <b>вільні заряди</b> й <b>поле</b>); у металах — <b>вільні електрони</b>.',
+words:[['СТРУМ','електричний'],['ПРОВІДНИК','проводить струм'],['ДІЕЛЕКТРИК','ізолятор'],['МЕТАЛ','добрий провідник'],['ЕЛЕКТРОНИ','вільні'],['ГУМА','ізолятор'],['ГРАФІТ','провідник']]});
+
+L(50,{par:'§ 32',
+goals:['назвати дії електричного струму','навести приклади їх використання'],
+th:`${dfn('<b>Дії електричного струму:</b> теплова, хімічна, магнітна, світлова.')}
+${tb(['Дія','Приклад'],[['теплова','електрочайник, праска, обігрівач'],['хімічна','електроліз, нікелювання, гальваніка'],['магнітна','електромагніти, електродвигуни'],['світлова','лампа розжарювання, світлодіод']])}
+<p>Магнітна дія струму проявляється завжди, а теплова — у більшості провідників.</p>`,
+acts:[
+{k:'sort',buckets:['Теплова','Хімічна','Магнітна','Світлова'],items:[['електрочайник',0],['гальванізація',1],['електродвигун',2],['світлодіод',3]]},
+{k:'match',pairs:[['електрочайник','теплова дія'],['нікелювання','хімічна дія'],['електромагніт','магнітна дія'],['лампа','світлова дія']]},
+QZ(['Яка дія струму завжди супроводжує його проходження?',['магнітна','хімічна','світлова'],'Навколо струму завжди є магнітне поле.'])],
+more:[mq('Дій електричного струму…','чотири','дві','п’ять'),
+mq('Праска використовує дію…','теплову','хімічну','магнітну'),
+mq('Електроліз — дія…','хімічна','теплова','магнітна'),
+mq('Електромагніт — дія…','магнітна','світлова','теплова'),
+mq('Лампа — дія…','світлова','хімічна','магнітна'),
+mq('Магнітна дія…','завжди є','буває рідко','ніколи'),
+mq('Електродвигун — дія…','магнітна','хімічна','світлова'),
+mq('Нікелювання — застосування дії…','хімічної','теплової','магнітної')],
+sum:'<b>Дії струму</b>: теплова, хімічна, магнітна, світлова; <b>магнітна</b> — завжди.',
+words:[['ДІЯ','струму'],['ТЕПЛОВА','чайник'],['ХІМІЧНА','електроліз'],['МАГНІТНА','електромагніт'],['СВІТЛОВА','лампа'],['ЕЛЕКТРОЛІЗ','хімічна дія'],['ПРАСКА','нагрівається']]});
+
+L(51,{par:'§ 33',
+goals:['пояснити, що таке джерела струму','розрізняти гальванічні елементи й акумулятори'],
+th:`${dfn('<b>Джерела електричного струму</b> — пристрої, які перетворюють різні види енергії (механічну, теплову, хімічну тощо) на електричну енергію.')}
+<p>У джерелі відбувається розділення різнойменних електричних зарядів, унаслідок чого на одному полюсі накопичуються позитивні заряди, на другому — негативні, а отже, створюється електричне поле.</p>
+${tb(['Хімічні джерела','Особливість'],[['гальванічні елементи','одноразові'],['акумулятори','багаторазові (можна заряджати)']])}
+<p>Інші джерела: генератори (механічна енергія), термоелементи, фотоелементи (сонячні батареї).</p>`,
+acts:[
+{k:'sort',buckets:['Гальванічні елементи','Акумулятори'],items:[['батарейка АА',0],['сольова батарейка',0],['акумулятор телефона',1],['автомобільний акумулятор',1]]},
+{k:'match',pairs:[['джерело струму','перетворює енергію на електричну'],['гальванічний елемент','одноразовий'],['акумулятор','багаторазовий'],['сонячна батарея','перетворює світло на струм']]},
+QZ(['Що відбувається у джерелі струму?',['розділення різнойменних зарядів','нагрівання','охолодження'],'Створюється електричне поле.'])],
+more:[mq('Джерело струму перетворює…','інші види енергії на електричну','електричну на тепло','тепло на холод'),
+mq('Гальванічний елемент…','одноразовий','багаторазовий','без зарядів'),
+mq('Акумулятор…','багаторазовий','одноразовий','без полюсів'),
+mq('Генератор перетворює…','механічну енергію на електричну','світло на тепло','тепло на звук'),
+mq('Сонячна батарея перетворює…','світло на електричну енергію','звук на світло','тепло на рух'),
+mq('У джерелі полюси мають…','різні заряди','однакові заряди','нейтральні'),
+mq('Хімічне джерело:','акумулятор','вітряк','лампа'),
+mq('Полюсів у джерела…','два','три','один')],
+sum:'<b>Джерело струму</b> перетворює енергію на електричну; <b>гальванічні елементи</b> — одноразові, <b>акумулятори</b> — багаторазові.',
+words:[['ДЖЕРЕЛО','струму'],['АКУМУЛЯТОР','багаторазове джерело'],['БАТАРЕЙКА','гальванічний елемент'],['ГЕНЕРАТОР','механічна в електричну'],['ПОЛЮС','плюс чи мінус'],['ЕЛЕМЕНТ','гальванічний'],['ЕНЕРГІЯ','перетворюється']]});
+
+L(52,{par:'§ 34',
+goals:['назвати елементи електричного кола','читати й креслити електричні схеми'],
+th:`${dfn('<b>Електричне коло</b> складається з: джерела струму, споживача електричної енергії (електрична лампа), замикального (розмикального) пристрою (ключ) і з’єднувальних проводів.')}
+${dfn('<b>Електрична схема</b> — креслення, на якому умовними позначеннями показано, з яких елементів складається електричне коло і як ці елементи з’єднані між собою.')}
+<p>За напрямок струму в колі умовно прийнято напрямок від позитивного полюса джерела струму до негативного.</p>
+${tb(['Елемент','Призначення'],[['джерело','створює електричне поле'],['споживач','перетворює електроенергію'],['ключ','замикає й розмикає коло'],['дроти','з’єднують елементи']])}`,
+acts:[
+{k:'match',pairs:[['джерело струму','створює поле'],['лампа','споживач'],['ключ','замикає коло'],['схема','креслення кола']]},
+{k:'order',items:['джерело струму','ключ','споживач (лампа)','з’єднувальні проводи — замикають коло']},
+QZ(['Який напрямок струму умовно прийнято?',['від «+» до «–» джерела','від «–» до «+»','довільний'],'Так умовно прийнято.'])],
+more:[mq('Електричне коло містить…','джерело, споживач, ключ, проводи','лише лампу','лише ключ'),
+mq('Ключ потрібен для…','замикання й розмикання кола','створення струму','нагрівання'),
+mq('Електрична схема — це…','креслення кола','фото кола','таблиця'),
+mq('Напрямок струму умовно від…','«+» до «–»','«–» до «+»','не існує'),
+mq('Споживач:','лампа','ключ','дріт'),
+mq('Якщо ключ розімкнений, струм…','відсутній','є','подвоюється'),
+mq('На схемі елементи позначають…','умовними знаками','словами лише','кольорами'),
+mq('Дроти…','з’єднують елементи','створюють струм','накопичують заряд')],
+sum:'<b>Коло</b> = джерело + споживач + ключ + проводи; <b>схема</b> — креслення з умовними знаками; напрямок струму — від <b>«+» до «–»</b>.',
+words:[['КОЛО','електричне'],['СХЕМА','креслення'],['КЛЮЧ','замикає коло'],['ЛАМПА','споживач'],['ДРОТИ','з’єднують'],['ДЖЕРЕЛО','елемент кола'],['ПОЗНАЧЕННЯ','умовне']]});
+
+L(53,{par:'§ 35',
+goals:['дати означення сили струму','користуватися амперметром'],
+th:`${dfn('<b>Сила струму I</b> — фізична величина, що характеризує електричний струм і чисельно дорівнює заряду, який проходить через поперечний переріз провідника за одиницю часу: <b>I = {q|t}</b>.')}
+<p>Одиниця сили струму — <b>ампер (А)</b>, основна одиниця СІ: 1 А = 1 Кл/с. Звідси <b>q = It</b>.</p>
+<p><b>Амперметр</b> вмикають у коло <b>послідовно</b> зі споживачем струму; клему «+» амперметра з’єднують із полюсом «+» джерела струму. Не можна приєднувати амперметр до кола, у якому відсутній споживач струму.</p>`,
+acts:[
+{k:'match',pairs:[['I = q : t','сила струму'],['ампер','одиниця сили струму'],['q = It','заряд'],['амперметр','вмикають послідовно']]},
+QZ(['Через переріз за 5 с пройшов заряд 10 Кл. Сила струму?',['2 А','50 А','0,5 А'],'10 : 5.'],['Яку силу струму має провідник, через який за 2 хв проходить 240 Кл?',['2 А','120 А','0,5 А'],'240 : 120 с.']),
+{k:'tf',items:[['Амперметр вмикають паралельно споживачу.',false,'Послідовно.'],['Одиниця сили струму — ампер.',true,'Основна одиниця СІ.']]}],
+more:[mq('Сила струму:','q : t','q · t','t : q'),
+mq('Одиниця сили струму:','ампер','вольт','ом'),
+mq('1 А =','1 Кл/с','1 Дж/с','1 В/Ом'),
+mq('Амперметр вмикають…','послідовно','паралельно','без кола'),
+mq('q = 20 Кл, t = 4 с. I =','5 А','80 А','0,2 А'),
+mq('I = 3 А, t = 10 с. q =','30 Кл','3,3 Кл','13 Кл'),
+mq('1 мА =','0,001 А','0,01 А','1000 А'),
+mq('Амперметр без споживача в колі приєднувати…','не можна','можна','обов’язково')],
+sum:'<b>I = q : t</b>, [А] = Кл/с; <b>амперметр</b> — <b>послідовно</b> зі споживачем.',
+words:[['АМПЕР','одиниця струму'],['АМПЕРМЕТР','вимірює струм'],['СТРУМ','сила'],['ЗАРЯД','q'],['ПЕРЕРІЗ','провідника'],['ПОСЛІДОВНО','вмикають амперметр'],['ЧАС','t']]});
+
+L(54,{par:'§ 36',
+goals:['дати означення електричної напруги','користуватися вольтметром'],
+th:`${dfn('<b>Електрична напруга U</b> — фізична величина, яка чисельно дорівнює роботі електричного поля з переміщення одиничного позитивного заряду по певній ділянці кола: <b>U = {A|q}</b>.')}
+<p>Одиниця напруги — <b>вольт (В)</b>: 1 В = 1 Дж/Кл. <b>Вольтметр</b> приєднують <b>паралельно</b> ділянці кола, напругу на якій необхідно виміряти; клему «+» вольтметра з’єднують із полюсом «+» джерела струму.</p>
+<p>Звідси: <b>A = Uq</b>.</p>`,
+acts:[
+{k:'match',pairs:[['U = A : q','напруга'],['вольт','одиниця напруги'],['вольтметр','вмикають паралельно'],['1 В','1 Дж/Кл']]},
+QZ(['Робота 60 Дж переносить заряд 10 Кл. Напруга?',['6 В','600 В','0,17 В'],'60 : 10.'],['Як вмикають вольтметр?',['паралельно ділянці','послідовно','будь-як'],'Вимірює напругу на ділянці.']),
+{k:'tf',items:[['Вольтметр вмикають послідовно.',false,'Паралельно.'],['1 В = 1 Дж/Кл.',true,'Означення вольта.']]}],
+more:[mq('Напруга:','A : q','A · q','q : A'),
+mq('Одиниця напруги:','вольт','ампер','ом'),
+mq('Вольтметр вмикають…','паралельно','послідовно','не вмикають'),
+mq('A = 100 Дж, q = 20 Кл. U =','5 В','2000 В','0,2 В'),
+mq('U = 12 В, q = 3 Кл. A =','36 Дж','4 Дж','15 Дж'),
+mq('1 кВ =','1000 В','100 В','10 В'),
+mq('Напруга характеризує…','роботу поля на ділянці','силу струму','опір'),
+mq('Вольтметр має клему «+», з’єднану з…','«+» джерела','«–» джерела','землею')],
+sum:'<b>U = A : q</b>, [В] = Дж/Кл; <b>вольтметр</b> — <b>паралельно</b> ділянці.',
+words:[['НАПРУГА','U'],['ВОЛЬТ','одиниця'],['ВОЛЬТМЕТР','вимірює напругу'],['РОБОТА','A'],['ПОЛЕ','виконує роботу'],['ПАРАЛЕЛЬНО','вмикають вольтметр'],['ДІЛЯНКА','кола']]});
+
+L(55,{par:'§ 37',
+goals:['пояснити електричний опір','сформулювати закон Ома для ділянки кола'],
+th:`${dfn('<b>Електричний опір</b> — це фізична величина, яка характеризує властивість провідника протидіяти проходженню електричного струму. [R] = Ом; 1 Ом = 1 В/А.')}
+${dfn('<b>Закон Ома для ділянки кола:</b> сила струму I в ділянці кола прямо пропорційна напрузі U на кінцях цієї ділянки й обернено пропорційна електричному опору R цієї ділянки кола: <b>I = {U|R}</b>.')}
+<p>Звідси: <b>U = IR</b>, <b>R = {U|I}</b>.</p>`,
+acts:[
+{k:'match',pairs:[['I = U : R','закон Ома'],['U = IR','напруга'],['R = U : I','опір'],['ом','одиниця опору']]},
+QZ(['U = 12 В, R = 4 Ом. I?',['3 А','48 А','0,33 А'],'12 : 4.'],['I = 2 А, U = 10 В. R?',['5 Ом','20 Ом','0,2 Ом'],'10 : 2.']),
+{k:'order',items:['записати умову','записати закон Ома','виразити невідому величину','підставити значення','обчислити']}],
+more:[mq('Закон Ома:','I = U : R','I = U · R','I = R : U'),
+mq('Одиниця опору:','ом','вольт','ампер'),
+mq('Опір збільшили — сила струму…','зменшилась','збільшилась','не змінилась'),
+mq('Напругу збільшили — сила струму…','збільшилась','зменшилась','не змінилась'),
+mq('U = 6 В, R = 2 Ом. I =','3 А','12 А','0,33 А'),
+mq('1 Ом =','1 В/А','1 А/В','1 В·А'),
+mq('R = U : I. U = 20 В, I = 4 А. R =','5 Ом','80 Ом','0,2 Ом'),
+mq('Опір характеризує…','протидію струму','силу струму','напругу')],
+sum:'<b>I = U : R</b>; <b>U = IR</b>; <b>R = U : I</b>, [Ом] = В/А; опір — <b>протидія струму</b>.',
+words:[['ОМ','одиниця опору'],['ОПІР','R'],['ЗАКОН','Ома'],['СТРУМ','I'],['НАПРУГА','U'],['ПРОВІДНИК','має опір'],['ДІЛЯНКА','кола']]});
+
+L(56,{par:'§ 38',
+goals:['обчислювати опір провідника','пояснити питомий опір і роботу реостата'],
+th:`${dfn('<b>Опір R провідника</b> прямо пропорційний довжині l провідника, обернено пропорційний площі S його поперечного перерізу та залежить від речовини, з якої виготовлений провідник: <b>R = ρ{l|S}</b>.')}
+${dfn('<b>Питомий опір речовини (ρ)</b> — фізична величина, яка характеризує електричні властивості даної речовини й чисельно дорівнює опору виготовленого з неї провідника довжиною 1 м і з площею поперечного перерізу 1 м²: <b>ρ = {RS|l}</b>, [ρ] = Ом·м; також Ом·мм²/м.')}
+<p>Для регулювання сили струму в колі застосовують <b>реостати</b> — пристрої, опір яких можна змінювати.</p>
+${tb(['Речовина','ρ, Ом·мм²/м'],[['срібло','0,016'],['мідь','0,017'],['алюміній','0,028'],['залізо','0,1'],['нікелін','0,4']])}`,
+acts:[
+{k:'match',pairs:[['R = ρl/S','опір провідника'],['ρ','питомий опір'],['реостат','змінюваний опір'],['Ом·мм²/м','одиниця ρ']]},
+QZ(['Довжину провідника збільшили вдвічі. Опір?',['збільшився вдвічі','зменшився вдвічі','не змінився'],'R ~ l.'],['Площу перерізу збільшили вдвічі. Опір?',['зменшився вдвічі','збільшився вдвічі','не змінився'],'R ~ 1/S.']),
+{k:'sort',buckets:['Опір зростає','Опір зменшується'],items:[['довжина збільшується',0],['довший провід',0],['більший переріз',1],['товщий дріт',1]]}],
+more:[mq('Опір провідника:','R = ρl / S','R = ρS / l','R = l / ρS'),
+mq('Опір прямо пропорційний…','довжині','площі перерізу','напрузі'),
+mq('Опір обернено пропорційний…','площі перерізу','довжині','питомому опору'),
+mq('Реостат — пристрій…','зі змінюваним опором','для вимірювання струму','джерело'),
+mq('Питомий опір залежить від…','речовини','довжини','напруги'),
+mq('Найменший ρ серед даних:','срібло','залізо','нікелін'),
+mq('l = 10 м, S = 1 мм², ρ = 0,1. R =','1 Ом','0,01 Ом','100 Ом'),
+mq('Одиниця ρ в СІ:','Ом·м','Ом','Ом/м')],
+sum:'<b>R = ρl : S</b>; <b>ρ</b> — опір провідника 1 м довжиною і 1 м² перерізу; <b>реостат</b> регулює силу струму.',
+words:[['РЕОСТАТ','змінює опір'],['ПИТОМИЙ','опір'],['ДОВЖИНА','l'],['ПЕРЕРІЗ','S'],['МІДЬ','провідник'],['НІКЕЛІН','сплав'],['ДРІТ','провідник']]});
+
+L(57,{par:'Лабораторна робота № 6',
+goals:['виміряти опір провідника амперметром і вольтметром','скласти електричне коло за схемою'],
+th:`${dfn('<b>Лабораторна робота № 6 «Вимірювання опору провідника за допомогою амперметра та вольтметра».</b> Мета — виміряти I та U й обчислити <b>R = {U|I}</b>.')}
+${rl(['Хід роботи','<p>1) Складіть коло: джерело, ключ, провідник, амперметр (послідовно), вольтметр (паралельно провіднику). 2) Замкніть коло, запишіть I та U. 3) Обчисліть R = U : I. 4) Змінюйте напругу реостатом та повторіть 3 рази; знайдіть середнє значення.</p>'])}
+${tb(['№','U, В','I, А','R, Ом'],[['1','…','…','…'],['2','…','…','…'],['3','…','…','…']])}`,
+acts:[
+{k:'order',items:['скласти коло за схемою','замкнути коло','записати показання амперметра й вольтметра','обчислити опір','повторити при іншій напрузі']},
+QZ(['U = 4,5 В, I = 0,3 А. R?',['15 Ом','1,35 Ом','0,07 Ом'],'4,5 : 0,3.'],['Амперметр у колі вмикають…',['послідовно','паралельно','не вмикають'],'Послідовно зі споживачем.']),
+{k:'match',pairs:[['амперметр','сила струму, послідовно'],['вольтметр','напруга, паралельно'],['реостат','змінює струм'],['R = U : I','результат']]}],
+more:[mq('Мета роботи № 6:','виміряти опір провідника','виміряти густину','виміряти силу'),
+mq('Опір обчислюють:','R = U : I','R = U · I','R = I : U'),
+mq('Вольтметр з’єднують…','паралельно провіднику','послідовно','не з’єднують'),
+mq('Амперметр з’єднують…','послідовно','паралельно','не з’єднують'),
+mq('Реостат використовують для…','зміни струму й напруги','нагрівання','вимірювання'),
+mq('U = 6 В, I = 2 А. R =','3 Ом','12 Ом','0,3 Ом'),
+mq('Дослід повторюють…','кілька разів','один раз','не повторюють'),
+mq('Коло вмикають…','після перевірки вчителем','будь-коли','без перевірки')],
+sum:'<b>R = U : I</b>; <b>амперметр</b> — послідовно, <b>вольтметр</b> — паралельно; дослід <b>повторюють</b>.',
+words:[['АМПЕРМЕТР','вимірює струм'],['ВОЛЬТМЕТР','вимірює напругу'],['РЕОСТАТ','регулює струм'],['КЛЮЧ','замикає коло'],['ДЖЕРЕЛО','живлення'],['ПРОВІДНИК','досліджуваний'],['ТАБЛИЦЯ','результатів']]});
+
+L(58,{par:'Узагальнення. Захист проєктів. КПР № 5',pool:[44,45,46,47,48,49,50,51,52,53,54,55,56,57],
+goals:['систематизувати знання про електричний заряд, поле та струм','виконати комплексну підсумкову роботу'],
+th:`${dfn('<b>Узагальнення та систематизація знань. Комплексна підсумкова робота № 5</b> з теми «Електричний заряд. Електричне поле. Електричний струм».')}
+${tb(['Величина','Формула','Одиниця'],[['сила струму','I = q : t','А'],['напруга','U = A : q','В'],['опір','R = U : I; R = ρl : S','Ом'],['закон Кулона','F = kq₁q₂ : r²','Н']])}
+<p>Захист проєктів: «Електризація в побуті», «Джерела струму».</p>`});
+
+/* ===== ТЕМА 6. З’єднання споживачів струму. Робота і потужність електричного струму ===== */
+L(59,{par:'§ 39',
+goals:['пояснити послідовне з’єднання провідників','записати закони послідовного з’єднання'],
+th:`${dfn('<b>Послідовне з’єднання</b> — це таке з’єднання провідників, яке не має розгалужень. Провідники приєднуються до кола послідовно, один за одним. Якщо споживачі з’єднані послідовно, вимкнення одного з них приведе до розмикання кола.')}
+${tb(['Сила струму','Напруга','Опір'],[['I = I~1~ = I~2~ = … = I~n~','U = U~1~ + U~2~ + … + U~n~','R = R~1~ + R~2~ + … + R~n~']])}
+<p>Напруги розподіляються пропорційно опорам: <b>{U~1~|U~2~} = {R~1~|R~2~}</b>.</p>`,
+acts:[
+{k:'match',pairs:[['I','однакова на всіх ділянках'],['U','сума напруг на ділянках'],['R','сума опорів'],['вимкнули один споживач','коло розімкнулось']]},
+QZ(['R1 = 3 Ом, R2 = 5 Ом послідовно. R?',['8 Ом','15 Ом','1,9 Ом'],'Сума опорів.'],['Сила струму в колі 2 А, R1 = 3 Ом, R2 = 5 Ом. U?',['16 В','8 В','1 В'],'U = I(R1 + R2).']),
+{k:'tf',items:[['При послідовному з’єднанні сила струму в усіх провідниках однакова.',true,'I = I₁ = I₂.'],['При послідовному з’єднанні напруга однакова на всіх провідниках.',false,'Напруги додаються.']]}],
+more:[mq('Послідовне з’єднання — без…','розгалужень','провідників','струму'),
+mq('Сила струму при послідовному з’єднанні…','однакова','сумується','нульова'),
+mq('Напруга при послідовному з’єднанні…','сумується','однакова','нульова'),
+mq('Опір при послідовному з’єднанні…','сумується','зменшується','нульовий'),
+mq('R1 = 2, R2 = 4. R =','6 Ом','8 Ом','1,3 Ом'),
+mq('I = 1 А, R = 10 Ом. U =','10 В','0,1 В','11 В'),
+mq('Вимкнення одного споживача → решта…','вимикається','працює далі','світиться яскравіше'),
+mq('Приклад: новорічна гірлянда…','послідовна','паралельна','змішана лише')],
+sum:'<b>Послідовно</b>: <b>I</b> однакова, <b>U = U~1~ + U~2~</b>, <b>R = R~1~ + R~2~</b>; вимкнення одного споживача розмикає коло.',
+words:[['ПОСЛІДОВНЕ','з’єднання'],['ГІРЛЯНДА','приклад'],['СТРУМ','однаковий'],['НАПРУГА','сумується'],['ОПІР','сумується'],['РОЗГАЛУЖЕННЯ','відсутні'],['СПОЖИВАЧ','елемент кола']]});
+
+L(60,{par:'Лабораторна робота № 7',
+goals:['дослідити коло з послідовним з’єднанням провідників','перевірити закони послідовного з’єднання'],
+th:`${dfn('<b>Лабораторна робота № 7 «Дослідження електричного кола з послідовним з’єднанням провідників».</b> Мета — перевірити, що <b>I = I~1~ = I~2~</b>, <b>U = U~1~ + U~2~</b>, <b>R = R~1~ + R~2~</b>.')}
+${rl(['Хід роботи','<p>1) Складіть коло з двох резисторів послідовно. 2) Виміряйте I у різних точках кола. 3) Виміряйте U~1~, U~2~ та загальну U. 4) Обчисліть R~1~, R~2~, R = U : I й порівняйте з R~1~ + R~2~.</p>'])}
+${tb(['I, А','U~1~, В','U~2~, В','U, В','R~1~, Ом','R~2~, Ом','R, Ом'],[['…','…','…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['скласти коло з двох резисторів','виміряти силу струму','виміряти напруги на ділянках і на всьому колі','обчислити опори','порівняти R з R1 + R2']},
+QZ(['U1 = 3 В, U2 = 5 В. Загальна U?',['8 В','15 В','2 В'],'Сума напруг.'],['I = 0,5 А, U = 6 В. R?',['12 Ом','3 Ом','0,08 Ом'],'6 : 0,5.']),
+{k:'match',pairs:[['I','однакова'],['U','сума'],['R','сума'],['амперметр','послідовно']]}],
+more:[mq('Мета роботи № 7:','перевірити закони послідовного з’єднання','виміряти густину','виміряти тиск'),
+mq('Вольтметр до ділянки…','паралельно','послідовно','не приєднують'),
+mq('U = U1 + U2 — для…','послідовного з’єднання','паралельного з’єднання','будь-якого'),
+mq('R = R1 + R2 — для…','послідовного з’єднання','паралельного з’єднання','нічого'),
+mq('Сила струму в колі…','однакова в усіх точках','різна','нульова'),
+mq('Малі розбіжності пояснюють…','похибками','хибністю закону','тепловою дією'),
+mq('Резистор — це…','елемент з опором','джерело','ключ'),
+mq('Коло вмикають…','після перевірки','без перевірки','під напругою завжди')],
+sum:'Перевіряємо: <b>I</b> однакова, <b>U = U~1~ + U~2~</b>, <b>R = R~1~ + R~2~</b>; невеликі розбіжності — <b>похибки</b>.',
+words:[['РЕЗИСТОР','має опір'],['КОЛО','електричне'],['АМПЕРМЕТР','струм'],['ВОЛЬТМЕТР','напруга'],['ПОСЛІДОВНО','з’єднання'],['ПОХИБКА','розбіжність'],['ТАБЛИЦЯ','результатів']]});
+
+L(61,{par:'§ 40',
+goals:['пояснити паралельне з’єднання провідників','записати закони паралельного з’єднання'],
+th:`${dfn('<b>Паралельне з’єднання</b> — це таке з’єднання провідників, коли для проходження струму є два чи більше шляхів — віток, і всі ці вітки мають одну пару спільних точок — вузлів. Якщо споживачі з’єднані паралельно, то вимкнення одного з них практично не впливає на роботу решти.')}
+${tb(['Сила струму','Напруга','Опір'],[['I = I~1~ + I~2~ + … + I~n~','U = U~1~ = U~2~ = … = U~n~','{1|R} = {1|R~1~} + {1|R~2~} + … + {1|R~n~}']])}
+<p>Для двох провідників: <b>R = {R~1~R~2~|R~1~ + R~2~}</b>. Для двох однакових: R = {R~1~|2}.</p>`,
+acts:[
+{k:'match',pairs:[['I','сума струмів у вітках'],['U','однакова'],['1/R','сума обернених опорів'],['вимкнули один споживач','решта працює']]},
+QZ(['R1 = R2 = 6 Ом паралельно. R?',['3 Ом','12 Ом','6 Ом'],'R = R1/2.'],['U = 12 В, R1 = 4 Ом, R2 = 6 Ом паралельно. Загальний струм?',['5 А','2 А','3 А'],'3 + 2 = 5.']),
+{k:'tf',items:[['При паралельному з’єднанні напруга на провідниках однакова.',true,'U = U₁ = U₂.'],['Загальний опір більший за найбільший окремий опір.',false,'Він менший за найменший.']]}],
+more:[mq('Паралельне з’єднання має…','вузли й вітки','лише один шлях','без струму'),
+mq('Напруга при паралельному з’єднанні…','однакова','сумується','нульова'),
+mq('Сила струму в нерозгалуженій частині…','сума струмів у вітках','однакова з кожною віткою','нуль'),
+mq('Загальний опір паралельних провідників…','менший за найменший','більший за найбільший','дорівнює сумі'),
+mq('R1 = R2 = 10 Ом. R =','5 Ом','20 Ом','10 Ом'),
+mq('R1 = 3, R2 = 6. R =','2 Ом','9 Ом','4,5 Ом'),
+mq('Побутові споживачі вмикають…','паралельно','послідовно','без напруги'),
+mq('Вимкнення одного споживача…','не впливає на решту','вимикає все коло','підвищує напругу')],
+sum:'<b>Паралельно</b>: <b>U</b> однакова, <b>I = I~1~ + I~2~</b>, <b>1/R = 1/R~1~ + 1/R~2~</b>; R менше за найменший з опорів.',
+words:[['ПАРАЛЕЛЬНЕ','з’єднання'],['ВУЗОЛ','спільна точка'],['ВІТКА','шлях струму'],['СТРУМ','сумується'],['НАПРУГА','однакова'],['ОПІР','менший'],['СПОЖИВАЧ','паралельно']]});
+
+L(62,{par:'Лабораторна робота № 8',
+goals:['дослідити коло з паралельним з’єднанням провідників','перевірити закони паралельного з’єднання'],
+th:`${dfn('<b>Лабораторна робота № 8 «Дослідження електричного кола з паралельним з’єднанням провідників».</b> Мета — перевірити, що <b>I = I~1~ + I~2~</b>, <b>U = U~1~ = U~2~</b>, <b>{1|R} = {1|R~1~} + {1|R~2~}</b>.')}
+${rl(['Хід роботи','<p>1) Складіть коло з двох резисторів паралельно. 2) Виміряйте I у нерозгалуженій частині та I~1~, I~2~ у вітках. 3) Виміряйте U на резисторах. 4) Обчисліть R~1~, R~2~, R й порівняйте з розрахунком за формулою.</p>'])}
+${tb(['I, А','I~1~, А','I~2~, А','U, В','R, Ом'],[['…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['скласти коло з двох резисторів паралельно','виміряти загальний струм','виміряти струми у вітках','виміряти напругу','порівняти I з I1 + I2']},
+QZ(['I1 = 0,3 А, I2 = 0,2 А. Загальна I?',['0,5 А','0,06 А','0,1 А'],'Сума струмів.'],['Напруга на двох паралельних резисторах…',['однакова','різна','сума'],'U = U₁ = U₂.']),
+{k:'match',pairs:[['I','сума струмів у вітках'],['U','однакова на вітках'],['R','менше за найменший опір'],['амперметр','послідовно у вітці']]}],
+more:[mq('Мета роботи № 8:','перевірити закони паралельного з’єднання','виміряти густину','виміряти силу'),
+mq('I = I1 + I2 — для…','паралельного з’єднання','послідовного','обох'),
+mq('U = U1 = U2 — для…','паралельного з’єднання','послідовного','нічого'),
+mq('Загальний опір…','менший від найменшого','більший за найбільший','дорівнює сумі'),
+mq('Амперметр вмикають…','послідовно в вітку','паралельно','на джерело без споживача'),
+mq('Вольтметр вмикають…','паралельно','послідовно','без кола'),
+mq('Розбіжності пояснюють…','похибками','законами','нагріванням лише'),
+mq('Результати записують…','у таблицю','не записують','лише усно')],
+sum:'Перевіряємо: <b>I = I~1~ + I~2~</b>, <b>U</b> однакова, <b>R</b> менший за найменший опір.',
+words:[['ВІТКА','паралельна'],['ВУЗОЛ','з’єднання'],['АМПЕРМЕТР','вимірює струм'],['ВОЛЬТМЕТР','вимірює напругу'],['РЕЗИСТОР','опір'],['СТРУМ','сума'],['ДОСЛІД','перевірка']]});
+
+L(63,{par:'§ 41',
+goals:['розв’язувати задачі на мішане з’єднання провідників','знаходити загальний опір кола'],
+th:`${dfn('<b>Мішане з’єднання</b> — поєднання послідовного й паралельного з’єднань провідників.')}
+<p>Алгоритм: 1) знайти групи провідників, з’єднаних лише послідовно або лише паралельно; 2) замінити кожну групу одним еквівалентним опором; 3) повторювати, доки не залишиться один опір.</p>
+${rl(['Приклад','<p>R~1~ = 4 Ом послідовно до групи з двох паралельних по 6 Ом. R~пар~ = 3 Ом; R = 4 + 3 = 7 Ом. Якщо U = 14 В, то I = 14 : 7 = 2 А.</p>'])}`,
+acts:[
+{k:'order',items:['знайти ділянки лише з послідовним або паралельним з’єднанням','замінити їх еквівалентним опором','повторити заміну','знайти загальний опір кола']},
+QZ(['R1 = 4 Ом послідовно із двома паралельними по 6 Ом. R?',['7 Ом','16 Ом','2 Ом'],'4 + 3.'],['U = 14 В, R = 7 Ом. I?',['2 А','98 А','0,5 А'],'14 : 7.']),
+{k:'match',pairs:[['два по 4 Ом паралельно','2 Ом'],['два по 4 Ом послідовно','8 Ом'],['2 Ом послідовно з 3 Ом','5 Ом'],['мішане з’єднання','послідовне + паралельне']]}],
+more:[mq('Мішане з’єднання — це…','послідовне й паралельне разом','лише паралельне','лише послідовне'),
+mq('Два по 6 Ом паралельно:','3 Ом','12 Ом','6 Ом'),
+mq('Два по 6 Ом послідовно:','12 Ом','3 Ом','6 Ом'),
+mq('4 Ом + 3 Ом послідовно:','7 Ом','12 Ом','1,7 Ом'),
+mq('Спочатку знаходять опір…','простих груп','всього кола','джерела'),
+mq('Після заміни груп коло стає…','простішим','складнішим','розірваним'),
+mq('R = 10 Ом, U = 20 В. I =','2 А','200 А','0,5 А'),
+mq('Загальний опір кола — це…','еквівалентний опір','опір джерела','опір дроту лише')],
+sum:'<b>Мішане з’єднання</b>: групи замінюємо <b>еквівалентними опорами</b> і діємо за формулами послідовного й паралельного з’єднань.',
+words:[['МІШАНЕ','з’єднання'],['ЕКВІВАЛЕНТ','заміна'],['ГРУПА','провідників'],['ОПІР','загальний'],['СХЕМА','спрощується'],['ЗАДАЧА','на кола'],['ЗАМІНА','групи']]});
+
+L(64,{par:'§ 42',
+goals:['дати означення роботи та потужності електричного струму','обчислювати їх'],
+th:`${dfn('<b>Робота струму A</b> на ділянці кола дорівнює добутку напруги U на кінцях цієї ділянки, сили струму I в ділянці та часу t, протягом якого ділянкою ішов струм: <b>A = UIt</b>.')}
+<p>Одиниця роботи струму в СІ — джоуль: 1 Дж = 1 В·А·с. Позасистемна одиниця — <b>кіловат-година</b>: 1 кВт·год = 3,6·10^6^ Дж. Прилад для прямого вимірювання роботи струму — <b>лічильник електричної енергії</b>.</p>
+${dfn('<b>Потужність струму</b> — фізична величина, яка характеризує швидкість виконання струмом роботи: <b>P = UI</b>. Одиниця — ват: 1 Вт = 1 Дж/с = 1 В·А.')}
+<p><b>Номінальна потужність</b> — потужність, на яку розрахований електричний пристрій (зазначають у паспорті). <b>Фактична потужність</b> — реальна потужність струму, що проходить через пристрій.</p>`,
+acts:[
+{k:'match',pairs:[['A = UIt','робота струму'],['P = UI','потужність струму'],['кВт·год','3,6·10⁶ Дж'],['лічильник','вимірює роботу струму']]},
+QZ(['U = 220 В, I = 2 А. Потужність?',['440 Вт','110 Вт','222 Вт'],'220·2.'],['Лампа 100 Вт працює 10 год. Робота?',['1 кВт·год','10 кВт·год','0,1 кВт·год'],'0,1 кВт·10 год.']),
+{k:'tf',items:[['Робота струму вимірюється в кіловат-годинах.',true,'Позасистемна одиниця.'],['Номінальна потужність завжди дорівнює фактичній.',false,'Фактична залежить від напруги.']]}],
+more:[mq('Робота струму:','A = UIt','A = U : It','A = I : Ut'),
+mq('Потужність струму:','P = UI','P = U : I','P = U + I'),
+mq('Одиниця потужності:','ват','вольт','ампер'),
+mq('1 кВт·год =','3,6·10⁶ Дж','1000 Дж','36 Дж'),
+mq('U = 10 В, I = 2 А, t = 5 с. A =','100 Дж','20 Дж','0,25 Дж'),
+mq('P = 60 Вт, t = 10 с. A =','600 Дж','6 Дж','0,17 Дж'),
+mq('Номінальна потужність — потужність…','на яку розрахований пристрій','яку створює струм фактично','нульова'),
+mq('Роботу струму вимірюють…','лічильником','амперметром лише','вольтметром лише')],
+sum:'<b>A = UIt</b>, <b>P = UI</b>; 1 кВт·год = <b>3,6·10⁶ Дж</b>; <b>номінальна</b> потужність — у паспорті.',
+words:[['РОБОТА','струму'],['ПОТУЖНІСТЬ','P'],['ВАТ','одиниця'],['ЛІЧИЛЬНИК','вимірює роботу'],['КІЛОВАТ','тисяча ватів'],['НАПРУГА','U'],['ПАСПОРТ','номінальна потужність']]});
+
+L(65,{par:'Лабораторна робота № 9',
+goals:['виміряти потужність споживача електроенергії','обчислити роботу струму'],
+th:`${dfn('<b>Лабораторна робота № 9 «Вимірювання потужності споживача електроенергії».</b> Мета — виміряти U та I й обчислити <b>P = UI</b>, а також роботу A = Pt.')}
+${rl(['Хід роботи','<p>1) Складіть коло з лампою, амперметром (послідовно) і вольтметром (паралельно лампі). 2) Замкніть коло, запишіть I та U. 3) Обчисліть P = UI. 4) Порівняйте з номінальною потужністю лампи. 5) Обчисліть роботу за 10 хв: A = Pt.</p>'])}
+${tb(['U, В','I, А','P, Вт','P~ном~, Вт','A (10 хв), Дж'],[['…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['скласти коло з лампою','виміряти струм і напругу','обчислити потужність','порівняти з номінальною','обчислити роботу за час']},
+QZ(['U = 3,5 В, I = 0,28 А. P?',['≈ 0,98 Вт','12,5 Вт','0,08 Вт'],'3,5·0,28 = 0,98.'],['Чому фактична потужність може відрізнятися від номінальної?',['напруга в колі інша за номінальну','лампа змінила розмір','термометр показує інше'],'P = UI залежить від напруги.']),
+{k:'match',pairs:[['P = UI','потужність'],['A = Pt','робота'],['номінальна','зазначена на лампі'],['фактична','виміряна']]}],
+more:[mq('Мета роботи № 9:','виміряти потужність споживача','виміряти густину','виміряти тиск'),
+mq('P =','U·I','U : I','I : U'),
+mq('Вольтметр до лампи…','паралельно','послідовно','не вмикають'),
+mq('Амперметр…','послідовно','паралельно','не вмикають'),
+mq('A = P·t. P = 2 Вт, t = 5 с. A =','10 Дж','0,4 Дж','7 Дж'),
+mq('Номінальну потужність знаходять…','на пристрої чи в паспорті','вимірюванням','розрахунком лише'),
+mq('Різницю з номінальною пояснюють…','іншою напругою й похибками','хибністю формули','змінами тиску'),
+mq('Результати записують…','у таблицю','не записують','лише усно')],
+sum:'<b>P = UI</b>, <b>A = Pt</b>; фактичну потужність порівнюють із <b>номінальною</b>.',
+words:[['ПОТУЖНІСТЬ','P'],['ЛАМПА','споживач'],['НОМІНАЛЬНА','на паспорті'],['ФАКТИЧНА','виміряна'],['АМПЕРМЕТР','струм'],['ВОЛЬТМЕТР','напруга'],['РОБОТА','Pt']]});
+
+L(66,{par:'§ 43',
+goals:['сформулювати закон Джоуля — Ленца','пояснити призначення запобіжників'],
+th:`${dfn('<b>Закон Джоуля — Ленца.</b> Кількість теплоти, яка виділяється в провіднику внаслідок проходження струму, прямо пропорційна квадрату сили струму, опору провідника й часу проходження струму: <b>Q = I^2^Rt</b>.')}
+<p>Якщо ділянка кола містить тільки споживачі, в яких уся електрична енергія витрачається лише на нагрівання, то роботу струму й кількість теплоти можна визначити за будь-якою з формул: <b>A = UIt = {U^2^|R}t = I^2^Rt = Q</b>.</p>
+<p>Якщо ділянка кола містить двигун, то робота струму витрачається як на нагрівання обмотки двигуна, так і на виконання механічної роботи: <b>A = A~мех~ + Q</b>.</p>
+${dfn('Щоб запобігти пожежам унаслідок короткого замикання, використовують <b>запобіжники</b> — пристрої, які розмикають коло в разі надмірного збільшення сили струму.')}`,
+acts:[
+{k:'match',pairs:[['Q = I²Rt','закон Джоуля — Ленца'],['запобіжник','розмикає коло при великому струмі'],['коротке замикання','небезпечно великий струм'],['A = Q','коли енергія йде лише на нагрівання']]},
+QZ(['I = 2 А, R = 10 Ом, t = 5 с. Q?',['200 Дж','100 Дж','50 Дж'],'4·10·5.'],['Як зміниться Q, якщо силу струму збільшити вдвічі?',['збільшиться вчетверо','збільшиться вдвічі','не зміниться'],'Q ~ I².']),
+{k:'tf',items:[['Q прямо пропорційна квадрату сили струму.',true,'Закон Джоуля — Ленца.'],['Запобіжник збільшує силу струму.',false,'Розмикає коло.']]}],
+more:[mq('Закон Джоуля — Ленца:','Q = I²Rt','Q = IR','Q = U : I'),
+mq('Q залежить від…','I², R, t','лише R','лише t'),
+mq('Запобіжник…','розмикає коло при великому струмі','збільшує струм','вимірює струм'),
+mq('Коротке замикання — це…','надмірне зростання струму','відсутність струму','розрив кола'),
+mq('I = 1 А, R = 5 Ом, t = 10 с. Q =','50 Дж','5 Дж','0,5 Дж'),
+mq('Якщо енергія йде лише на нагрівання, то A…','= Q','> Q','< Q'),
+mq('У двигуні A =','A мех + Q','Q','A мех'),
+mq('U²t : R — це…','теплота (при чистому нагріванні)','потужність','заряд')],
+sum:'<b>Q = I²Rt</b>; при чистому нагріванні <b>A = UIt = U²t : R = I²Rt = Q</b>; <b>запобіжники</b> розмикають коло при надмірному струмі.',
+words:[['ДЖОУЛЬ','автор закону'],['ЛЕНЦ','автор закону'],['ТЕПЛОТА','виділяється'],['ЗАПОБІЖНИК','розмикає коло'],['ЗАМИКАННЯ','коротке'],['НАГРІВАННЯ','дія струму'],['ПРОВІДНИК','нагрівається']]});
+
+L(67,{par:'Лабораторна робота № 10',
+goals:['визначити ККД електричного нагрівника','порівняти корисну й повну енергію'],
+th:`${dfn('<b>Лабораторна робота № 10 «Визначення ККД електричного нагрівника».</b> Мета — визначити <b>η = {Q~кор~|A} · 100 %</b>, де Q~кор~ = cmΔt — теплота на нагрівання води, A = UIt — робота струму.')}
+${rl(['Хід роботи','<p>1) Налийте в калориметр воду масою m, виміряйте початкову t~1~. 2) Увімкніть нагрівник, запишіть U та I і час нагрівання t. 3) Виміряйте кінцеву t~2~. 4) Q~кор~ = cm(t~2~ − t~1~); A = UIt; η = Q~кор~ : A · 100 %.</p>'])}
+${tb(['m, кг','t~1~, °C','t~2~, °C','U, В','I, А','t, с','η, %'],[['…','…','…','…','…','…','…']])}`,
+acts:[
+{k:'order',items:['налити воду, виміряти початкову температуру','увімкнути нагрівник і виміряти U, I, час','виміряти кінцеву температуру','обчислити Q кор та A','обчислити ККД']},
+QZ(['Q кор = 12 600 Дж, A = 18 000 Дж. ККД?',['70 %','143 %','30 %'],'12 600 : 18 000 = 0,7.'],['Чому ККД менший за 100 %?',['частина енергії втрачається в довкілля','закон хибний','вода легка'],'Втрати теплоти.']),
+{k:'match',pairs:[['Q кор','cm(t2 − t1)'],['A','UIt'],['η','Q кор : A'],['калориметр','зменшує втрати']]}],
+more:[mq('Мета роботи № 10:','визначити ККД нагрівника','виміряти густину','виміряти тиск'),
+mq('Корисна теплота:','cm(t2 − t1)','UIt','I²Rt'),
+mq('Повна енергія:','UIt','cm(t2 − t1)','mgh'),
+mq('ККД нагрівника…','менший за 100 %','більший за 100 %','дорівнює 200 %'),
+mq('Нагрівач розміщують…','у воді','у повітрі','над водою'),
+mq('Температуру вимірюють…','термометром','амперметром','динамометром'),
+mq('Втрати теплоти зменшує…','калориметр','ключ','дротини'),
+mq('Результати записують…','у таблицю','не записують','лише усно')],
+sum:'<b>η = cm(t~2~ − t~1~) : (UIt) · 100 %</b>; ККД менший за 100 %, бо є <b>втрати теплоти</b>.',
+words:[['НАГРІВНИК','електричний'],['КАЛОРИМЕТР','посудина'],['ТЕРМОМЕТР','вимірює t'],['ВОДА','нагрівається'],['ККД','результат'],['ТЕПЛОТА','корисна'],['РОБОТА','струму']]});
+
+L(68,{par:'Узагальнення. Захист проєктів. КПР № 6',pool:[59,60,61,62,63,64,65,66,67],
+goals:['систематизувати знання про з’єднання провідників, роботу, потужність і теплову дію струму','виконати комплексну підсумкову роботу'],
+th:`${dfn('<b>Узагальнення та систематизація знань. Комплексна підсумкова робота № 6</b> з теми «З’єднання споживачів струму. Робота і потужність електричного струму».')}
+${tb(['З’єднання','I','U','R'],[['послідовне','I = I₁ = I₂','U = U₁ + U₂','R = R₁ + R₂'],['паралельне','I = I₁ + I₂','U = U₁ = U₂','1/R = 1/R₁ + 1/R₂']])}
+<p>Захист проєктів: «Безпека під час користування електроприладами», «Економія електроенергії вдома».</p>`});
+
+L(69,{par:'Аналіз діагностувальної роботи',pool:[2,10,13,24,33,36,39,44,55,59,64,66],
+goals:['проаналізувати результати діагностувальної роботи','виправити типові помилки'],
+th:`${dfn('<b>Аналіз діагностувальної роботи.</b> Розгляньте завдання, у яких траплялися помилки, та повторіть відповідні формули й означення.')}
+${nt('Ключові формули курсу: M = Fd; A = Fl; N = A : t; E~k~ = mv²/2; Q = cmΔt; Q = λm; Q = rm; Q = qm; I = q : t; I = U : R; R = ρl : S; A = UIt; Q = I²Rt.')}`});
+
+L(70,{par:'Підбиття підсумків за рік',pool:[2,5,10,14,18,24,26,33,36,39,44,47,55,59,61,64,66],
+goals:['узагальнити матеріал курсу фізики 8 класу'],
+th:`${dfn('<b>Підбиття підсумків за рік.</b> Ми вивчили прості механізми й момент сили, механічну роботу, потужність і енергію, теплові явища та зміну агрегатного стану речовини, електричний заряд, електричний струм і закони електричного кола.')}
+${tb(['Тема','Головне'],[['механіка','M = Fd; A = Fl; N = A : t; E = Ek + Ep'],['теплові явища','Q = cmΔt; Q = λm; Q = rm; Q = qm'],['електричний струм','I = U : R; R = ρl : S; A = UIt'],['теплова дія струму','Q = I²Rt']])}`});
+
+(function(){
+ for(const n in LESSONS){const o=LESSONS[n];if(o.pool){let M=[],W=[];o.pool.forEach(p=>{M.push(...(LESSONS[p].more||[]));W.push(...(LESSONS[p].words||[]))});
+  const pick=(a,k)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k)};
+  if(!o.sum)o.sum='<b>Повторіть</b> формули, правила й <b>розрахунки</b> теми та перевірте себе тестом.';if(!o.more)o.more=M;if(!o.words)o.words=pick(W,7);
+  const seen=o.pool.map(p=>LESSONS[p].more||[]).filter(x=>x.length);
+  const mk=(from,k)=>({k:'quiz',qs:pick(from,k).map(x=>({q:x[0],o:x[1],e:x[2]}))});
+  const a=[mk(M,8),mk(M,8)];if(o.acts)a.unshift(...o.acts);o.acts=a;}}
+})();
+
+
+const MODS=[
+ {n:1,title:'Тема 1. Прості механізми. Момент сили',range:[1,7]},
+ {n:2,title:'Тема 2. Механічна робота. Потужність. Енергія',range:[8,17]},
+ {n:3,title:'Тема 3. Температура. Внутрішня енергія. Теплопередача',range:[18,30]},
+ {n:4,title:'Тема 4. Зміна агрегатного стану. Теплові двигуни',range:[31,43]},
+ {n:5,title:'Тема 5. Електричний заряд, поле, струм',range:[44,58]},
+ {n:6,title:'Тема 6. З’єднання споживачів. Робота і потужність струму',range:[59,70]}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fx=s=>String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g,'<span class="fr"><i>$1</i><b>$2</b></span>').replace(/~([^~]+)~/g,'<sub>$1</sub>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/~([^~]+)~/g,'$1').replace(/\^([^^]+)\^/g,'$1');
+const store={get(k,d){try{const v=localStorage.getItem('ph8_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ph8_'+k,JSON.stringify(v))}catch(e){}}};
+const N=ROWS.length;let S={s:0,t:0};
+const ln=n=>LESSONS[n]||{};
+function modOf(n){return MODS.find(m=>n>=m.range[0]&&n<=m.range[1])}
+function more(n){return (ln(n).more||[]).map(m=>({q:m[0],o:m[1],e:m[2]||''}))}
+const ACTN={flip:'Картки',quiz:'Тест',sort:'Розподіліть',match:'З’єднайте пари',order:'Порядок дій',tf:'Правда чи ні',fill:'Заповніть пропуски',cross:'Кросворд',memory:'Пам’ять'};
+function card(title,body){const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="hd"><i></i><i></i><i></i>&nbsp;${title}</div><div class="bd"></div>`;if(typeof body=='string')$('.bd',c).innerHTML=body;else $('.bd',c).appendChild(body);return c}
+function quizEl(qs,t){
+ const w=document.createElement('div');let right=0,done=0;
+ qs.forEach((q,qi)=>{const o=q.o.map((x,i)=>({x,i,ok:i==(q.a===undefined?0:q.a)}));const sh=q.a===undefined?shuf(o):o;
+  const d=document.createElement('div');d.className='qq';d.innerHTML=`<b>${qi+1}. ${fx(q.q)}</b>${sh.map((s,k)=>`<button class="opt" data-ok="${s.ok?1:0}">${fx(s.x)}</button>`).join('')}<div class="exp">${fx(q.e||'')}</div>`;
+  let ans=0;$$('.opt',d).forEach(b=>b.onclick=()=>{if(ans)return;ans=1;done++;const ok=b.dataset.ok=='1';if(ok)right++;award(ok);b.classList.add(ok?'ok':'no');if(!ok)$$('.opt',d).find(x=>x.dataset.ok=='1').classList.add('ok');if(q.e)$('.exp',d).style.display='block';fb.textContent=done==qs.length?`Результат: ${right} із ${qs.length}`:''});
+  w.appendChild(d)});
+ const fb=document.createElement('div');fb.className='fb ok';w.appendChild(fb);
+ return w}
+function actEl(a){
+ const k=a.k,w=document.createElement('div');
+ if(k=='flip'){w.className='grid';a.cards.forEach(c=>{const d=document.createElement('div');d.className='flip';d.innerHTML=`<div><p class="f">${fx(c[0])}</p><p class="k">${fx(c[1])}</p></div>`;d.onclick=()=>d.classList.toggle('on');w.appendChild(d)});return w}
+ if(k=='quiz')return quizEl(a.qs.map(q=>({q:q.q,o:q.o,a:q.a,e:q.e})));
+ if(k=='tf'){a.items.forEach((it,i)=>{const d=document.createElement('div');d.className='qq';d.innerHTML=`<b>${fx(it[0])}</b><div class="tb"><button class="btn g" data-v="1">Так</button><button class="btn g" data-v="0">Ні</button></div><div class="exp">${fx(it[2]||'')}</div>`;let ans=0;$$('button',d).forEach(b=>b.onclick=()=>{if(ans)return;ans=1;const ok=(b.dataset.v=='1')==!!it[1];award(ok);b.className='btn '+(ok?'':'');b.style.background=ok?'#1a9a52':'#d93a3a';b.style.color='#fff';$('.exp',d).style.display='block'});w.appendChild(d)});return w}
+ if(k=='sort'){
+  let selc=null;const items=shuf(a.items);const pool=document.createElement('div');pool.innerHTML='<i>Оберіть слово, потім клацніть на потрібну групу.</i><br>';
+  const bk=document.createElement('div');bk.className='bk';bk.innerHTML=a.buckets.map(b=>`<div class="bucket"><b>${fx(b)}</b><div class="in"></div></div>`).join('');
+  items.forEach(it=>{const c=document.createElement('span');c.className='chip';c.innerHTML=fx(it[0]);c.onclick=()=>{if(c.classList.contains('ok'))return;$$('.chip.sel',w).forEach(x=>x.classList.remove('sel'));c.classList.add('sel');selc=[c,it]};pool.appendChild(c)});
+  $$('.bucket',bk).forEach((b,i)=>b.onclick=()=>{if(!selc)return;const[c,it]=selc;if(it[1]==i){award(true);c.classList.remove('sel');c.classList.add('ok');$('.in',b).appendChild(c);selc=null}else{award(false);c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),400)}});
+  w.appendChild(pool);w.appendChild(bk);return w}
+ if(k=='match'){
+  let sl=null,cnt=0;const L=shuf(a.pairs.map((p,i)=>[p[0],i])),R=shuf(a.pairs.map((p,i)=>[p[1],i]));
+  w.className='pair';const cl=document.createElement('div'),cr=document.createElement('div');w.appendChild(cl);w.appendChild(cr);
+  const mk=(arr,col,side)=>arr.forEach(x=>{const c=document.createElement('div');c.className='chip';c.style.display='block';c.innerHTML=fx(x[0]);c.dataset.i=x[1];c.onclick=()=>{if(c.classList.contains('ok'))return;
+   if(!sl||sl.side==side){$$('.chip.sel',w).forEach(y=>y.classList.remove('sel'));c.classList.add('sel');sl={c,side,i:x[1]};return}
+   if(sl.i==x[1]){award(true);c.classList.add('ok');sl.c.classList.remove('sel');sl.c.classList.add('ok');sl=null;cnt++}else{award(false);c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),400)}};col.appendChild(c)});
+  mk(L,cl,0);mk(R,cr,1);return w}
+ if(k=='order'){
+  let nx=0;w.innerHTML='<i>Клацайте кроки в правильному порядку.</i><br>';const fb=document.createElement('div');fb.className='fb ok';
+  shuf(a.items.map((t,i)=>[t,i])).forEach(x=>{const c=document.createElement('span');c.className='chip';c.style.display='block';c.innerHTML=fx(x[0]);c.onclick=()=>{if(c.classList.contains('ok'))return;if(x[1]==nx){award(true);nx++;c.classList.add('ok');c.innerHTML=nx+'. '+fx(x[0]);if(nx==a.items.length)fb.textContent='Чудово!'}else{award(false);c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),400)}};w.appendChild(c)});
+  w.appendChild(fb);return w}
+ if(k=='fill'){
+  a.items.forEach(t=>{const d=document.createElement('div');d.className='fi';d.innerHTML=t.split(/(\{[^{}]+\})/).map(p=>{const m=p.match(/^\{([^{}]+)\}$/);if(m&&m[1].split('|').length>=3){const o=m[1].split('|');return `<select class="sl" data-a="${strip(o[0]).replace(/"/g,'&quot;')}"><option value="">…</option>${shuf(o).map(x=>`<option value="${strip(x).replace(/"/g,'&quot;')}">${strip(x)}</option>`).join('')}</select>`}return fx(p)}).join('');w.appendChild(d)});
+  $$('select',w).forEach(s=>s.onchange=()=>{if(s.value)award(s.value==s.dataset.a);s.classList.remove('ok','no');s.classList.add(s.value==s.dataset.a?'ok':'no')});return w}
+ if(k=='cross')return crossEl(a.words);
+ if(k=='memory')return memEl(a.pairs);
+ return w}
+function sPractice(box){
+ const L=ln(cur);box.innerHTML='';
+ (L.acts||[]).forEach((a,i)=>box.appendChild(card(`Вправа ${i+1}. ${a.t||ACTN[a.k]}`,actEl(a))));
+ const g=document.createElement('div');g.innerHTML=`<h3 style="margin-top:24px">Ігри уроку</h3><div class="tiles" id="tl"></div><div id="gm"></div>`;box.appendChild(g);
+ const G=[['🧩','Кросворд','cw'],['🔢','П’ятнашки','p15'],['🤔','Правда чи міф','tm'],['⚡','Бліц 60 с','bz'],['🗺️','Квест','qs'],['🔤','Анаграми','an']];
+ $('#tl',g).innerHTML=G.map(x=>`<div class="tile" data-g="${x[2]}"><span class="e">${x[0]}</span>${x[1]}</div>`).join('');
+ $$('.tile',g).forEach(t=>t.onclick=()=>{$$('.tile',g).forEach(y=>y.classList.remove('on'));t.classList.add('on');const gm=$('#gm',g);gm.innerHTML='';gm.appendChild(gameEl(t.dataset.g,cur))});
+}
+function words(n){return(ln(n).words||[]).filter(w=>/^[А-ЯІЇЄҐ]+$/.test(w[0]))}
+function gameEl(id,n){
+ const L=ln(n),w=document.createElement('div');w.className='plain';
+ if(id=='cw'){w.appendChild(crossEl(words(n)));return w}
+ if(id=='p15')return p15El(L.sum||'');
+ if(id=='tm')return tmEl(more(n));
+ if(id=='bz')return blitzEl(more(n));
+ if(id=='qs')return questEl(n);
+ if(id=='an')return anaEl(words(n).slice(0,5));
+ return w}
+/* ---------- crossword ---------- */
+let LB=null;function layout(ws){
+ for(let t=0;t<600;t++){
+  const order=t==0?[...ws].sort((a,b)=>b[0].length-a[0].length):shuf(ws);const g=new Map(),pl=[];
+  const key=(x,y)=>x+','+y;
+  const can=(w,x,y,dx,dy)=>{let ix=0;if(g.has(key(x-dx,y-dy))||g.has(key(x+dx*w.length,y+dy*w.length)))return false;
+   for(let i=0;i<w.length;i++){const cx=x+dx*i,cy=y+dy*i,c=g.get(key(cx,cy));if(c){if(c.ch!=w[i]||c.dir==(dx?'h':'v'))return false;ix++}else{if(g.has(key(cx+dy,cy+dx))||g.has(key(cx-dy,cy-dx)))return false}}return ix>0||!g.size};
+  const put=(w,x,y,dx,dy,clue)=>{for(let i=0;i<w.length;i++)g.set(key(x+dx*i,y+dy*i),{ch:w[i],dir:dx?'h':'v'});pl.push({w,x,y,dx,dy,clue})};
+  for(const [w,clue] of order){let ok=false;
+   if(!pl.length){put(w,0,0,1,0,clue);continue}
+   const cands=[];for(const p of pl)for(let i=0;i<p.w.length;i++)for(let j=0;j<w.length;j++)if(p.w[i]==w[j]){const cx=p.x+p.dx*i,cy=p.y+p.dy*i;const dx=p.dx?0:1,dy=p.dx?1:0;const x=cx-dx*j,y=cy-dy*j;if(can(w,x,y,dx,dy))cands.push([x,y,dx,dy])}
+   if(cands.length){const c=cands[Math.random()*cands.length|0];put(w,c[0],c[1],c[2],c[3],clue)}}
+  if(pl.length==ws.length)return pl;if(!LB||pl.length>LB.length)LB=pl}
+ return null}
+function crossEl(ws){
+ const box=document.createElement('div');if(ws.length<2){box.textContent='Замало слів для кросворда.';return box}
+ LB=null;let pl=layout(ws);if(!pl)pl=LB||[];
+ const minx=Math.min(...pl.map(p=>p.x)),miny=Math.min(...pl.map(p=>p.y)),maxx=Math.max(...pl.map(p=>p.x+p.dx*(p.w.length-1))),maxy=Math.max(...pl.map(p=>p.y+p.dy*(p.w.length-1)));
+ const grid={};pl.forEach((p,i)=>{for(let k=0;k<p.w.length;k++){const x=p.x+p.dx*k-minx,y=p.y+p.dy*k-miny;const c=grid[x+','+y]||(grid[x+','+y]={ch:p.w[k],n:null});if(k==0)c.n=c.n||i+1}});
+ let t='<table class="cw">';for(let y=0;y<=maxy-miny;y++){t+='<tr>';for(let x=0;x<=maxx-minx;x++){const c=grid[x+','+y];t+=c?`<td class="c" data-a="${c.ch}">${c.n?`<sup>${c.n}</sup>`:''}<input maxlength="1"></td>`:'<td></td>'}t+='</tr>'}t+='</table>';
+ box.innerHTML=t+`<div class="clues"><div><b>По горизонталі:</b><br>${pl.map((p,i)=>p.dx?`${i+1}. ${fx(p.clue)}<br>`:'').join('')}</div><div><b>По вертикалі:</b><br>${pl.map((p,i)=>p.dy?`${i+1}. ${fx(p.clue)}<br>`:'').join('')}</div></div><div class="tb"><button class="btn">Перевірити</button></div><div class="fb"></div>`;
+ const ins=$$('td.c input',box);ins.forEach((inp,i)=>inp.oninput=()=>{if(inp.value&&ins[i+1])ins[i+1].focus()});
+ $('button',box).onclick=()=>{let ok=0;$$('td.c',box).forEach(td=>{const v=$('input',td).value.toUpperCase();td.classList.remove('ok','no');if(v){td.classList.add(v==td.dataset.a?'ok':'no');if(v==td.dataset.a)ok++}});$('.fb',box).textContent=`Правильних клітинок: ${ok} із ${$$('td.c',box).length}`};
+ return box}
+function memEl(pairs){
+ const w=document.createElement('div');w.className='mem';let first=null,lock=false,done=0;
+ shuf(pairs.flatMap((p,i)=>[[p[0],i,0],[p[1],i,1]])).forEach(x=>{const c=document.createElement('div');c.className='mc';c.textContent='?';c.onclick=()=>{if(lock||c.classList.contains('up')||c.classList.contains('done'))return;c.classList.add('up');c.innerHTML=fx(x[0]);
+  if(!first){first=[c,x];return}
+  if(first[1][1]==x[1]){c.classList.replace('up','done');first[0].classList.replace('up','done');first=null}else{lock=true;const f=first[0];first=null;setTimeout(()=>{c.classList.remove('up');f.classList.remove('up');c.textContent='?';f.textContent='?';lock=false},900)}};w.appendChild(c)});
+ return w}
+/* ---------- 15 puzzle ---------- */
+function p15El(rule){
+ const ws=strip(rule).split(/\s+/).filter(Boolean),per=Math.ceil(ws.length/8),ch=[];for(let i=0;i<8;i++)ch.push(ws.slice(i*per,(i+1)*per).join(' '));
+ const box=document.createElement('div');if(ws.length<8){box.textContent='Правило занадто коротке для гри.';return box}
+ let st=[1,2,3,4,5,6,7,8,0];let e=8;const nb=i=>[i%3?i-1:-1,i%3<2?i+1:-1,i>2?i-3:-1,i<6?i+3:-1].filter(x=>x>=0);
+ for(let k=0;k<120;k++){const o=nb(e),m=o[Math.random()*o.length|0];[st[e],st[m]]=[st[m],st[e]];e=m}
+ const fb=document.createElement('div');fb.className='fb ok';const g=document.createElement('div');g.className='p15';box.innerHTML='<p>Складіть правило: переставляйте плитки, поки номери не стануть по порядку. Номер у куті — підказка.</p>';box.appendChild(g);box.appendChild(fb);
+ const draw=()=>{g.innerHTML='';st.forEach((v,i)=>{const d=document.createElement('div');d.className='pt'+(v?'':' e');if(v){d.innerHTML=`<small>${v}</small>${ch[v-1]}`;d.onclick=()=>{const em=st.indexOf(0);if(nb(i).includes(em)){[st[i],st[em]]=[st[em],st[i]];draw();if(st.every((x,j)=>x==(j<8?j+1:0)))fb.innerHTML='Правило складено: '+fx(rule)}}}g.appendChild(d)})};draw();return box}
+/* ---------- truth or myth, blitz, quest, anagrams ---------- */
+function tmEl(Q){
+ const box=document.createElement('div');const items=shuf(Q).slice(0,8).map(q=>{const t=Math.random()<.5;return{q:q.q,a:t?q.o[0]:q.o[1+(Math.random()*(q.o.length-1)|0)],t,e:q.e,right:q.o[0]}});
+ let i=0,sc=0;const show=()=>{if(i>=items.length){box.innerHTML=`<h3>Результат: ${sc} із ${items.length}</h3>`;return}const it=items[i];
+  box.innerHTML=`<div class="qq"><b>${i+1}/${items.length}. ${fx(it.q)}</b><p class="def">Відповідь: «${fx(it.a)}»</p><div class="tb"><button class="btn" data-v="1">Правда</button><button class="btn y" data-v="0">Міф</button></div><div class="fb"></div></div>`;
+  $$('button',box).forEach(b=>b.onclick=()=>{const ok=(b.dataset.v=='1')==it.t;if(ok)sc++;const f=$('.fb',box);f.className='fb '+(ok?'ok':'no');f.innerHTML=(ok?'Вірно! ':'Ні. ')+(it.t?'Це правда.':'Правильно: '+fx(it.right))+(it.e?'<br><small>'+fx(it.e)+'</small>':'');$$('button',box).forEach(x=>x.disabled=true);const nx=document.createElement('button');nx.className='btn g';nx.textContent='Далі';nx.onclick=()=>{i++;show()};f.appendChild(document.createElement('br'));f.appendChild(nx)})};
+ show();return box}
+function blitzEl(Q,title){
+ const box=document.createElement('div');if(!Q.length){box.textContent='Немає питань.';return box}
+ box.innerHTML=`<h3>${title||'Бліц'}: 60 секунд</h3><div class="tm" id="tmr">60</div><div id="bq"></div><div class="fb ok" id="bs"></div><button class="btn" id="go">Старт</button>`;
+ let tm,sc=0,tot=0,pool=[];const next=()=>{if(!pool.length)pool=shuf(Q);const q=pool.pop();const o=shuf(q.o.map((x,i)=>[x,i==0]));$('#bq',box).innerHTML=`<b>${fx(q.q)}</b>${o.map(x=>`<button class="opt" data-ok="${x[1]?1:0}">${fx(x[0])}</button>`).join('')}`;$$('#bq .opt',box).forEach(b=>b.onclick=()=>{tot++;if(b.dataset.ok=='1')sc++;$('#bs',box).textContent=`Правильно: ${sc} із ${tot}`;next()})};
+ $('#go',box).onclick=()=>{clearInterval(tm);sc=0;tot=0;let t=60;$('#tmr',box).textContent=t;next();tm=setInterval(()=>{t--;if(!box.isConnected){clearInterval(tm);return}$('#tmr',box).textContent=t;if(t<=0){clearInterval(tm);$('#bq',box).innerHTML=`<h3>Час вийшов! Результат: ${sc} із ${tot}</h3>`}},1000)};
+ return box}
+function questEl(n){
+ const W=words(n),Q=shuf(more(n)).slice(0,5),sec=(W[0]||['ХІМІЯ'])[0].slice(0,5).padEnd(5,'Х').split(''),box=document.createElement('div');
+ box.innerHTML=`<p>Пройдіть 5 станцій. Кожна правильна відповідь відкриває літеру секретного слова.</p><div class="fb" id="qw" style="font:800 28px Montserrat,Manrope,system-ui,sans-serif;letter-spacing:8px">${sec.map(()=>'_').join(' ')}</div><div id="qb"></div>`;
+ let i=0,got=Array(5).fill('_');const show=()=>{if(i>=Q.length){$('#qb',box).innerHTML=`<h3>Секретне слово: ${sec.join('')}${W[0]?'. Це термін уроку: '+fx(W[0][1]):''}</h3>`;return}
+  const q=Q[i],o=shuf(q.o.map((x,k)=>[x,k==0]));$('#qb',box).innerHTML=`<div class="qq"><b>Станція ${i+1}. ${fx(q.q)}</b>${o.map(x=>`<button class="opt" data-ok="${x[1]?1:0}">${fx(x[0])}</button>`).join('')}<div class="fb"></div></div>`;
+  $$('#qb .opt',box).forEach(b=>b.onclick=()=>{if(b.dataset.ok=='1'){got[i]=sec[i];$('#qw',box).textContent=got.join(' ');i++;show()}else{b.classList.add('no');$('#qb .fb',box).className='fb no';$('#qb .fb',box).textContent='Спробуйте ще раз'}})};show();return box}
+function anaEl(W){
+ const box=document.createElement('div');if(!W.length){box.textContent='Немає термінів.';return box}
+ W.forEach(w=>{let s=w[0];for(let k=0;k<9&&s==w[0];k++)s=shuf(w[0].split('')).join('');const d=document.createElement('div');d.className='qq';d.innerHTML=`<b style="font:800 22px Montserrat,Manrope,system-ui,sans-serif;letter-spacing:4px">${s}</b> <small>${fx(w[1])}</small><br><input class="tx" style="max-width:260px" placeholder="Ваша відповідь"><span class="fb"></span>`;
+  $('input',d).oninput=e=>{const ok=e.target.value.toUpperCase().trim()==w[0];$('.fb',d).textContent=ok?' ✓':'';$('.fb',d).className='fb ok'};box.appendChild(d)});return box}
+/* ---------- ядро нового макета ---------- */
+function award(ok){S.t++;if(ok)S.s++;updScore()}
+function updScore(){const e=document.getElementById('score');if(e)e.textContent='⭐ '+S.s+' / '+S.t}
+const TABS=[['lesson','📌 Урок'],['theory','📖 Теорія'],['terms','📚 Терміни'],['cards','🃏 Картки'],['ex','✏️ Вправи'],['test','🧪 Тест'],['games','🎮 Ігри']];
+let cur=Math.min(N,Math.max(1,parseInt((location.hash||'').replace('#',''))||1)),tab=store.get('tab','lesson');
+if(!TABS.some(t=>t[0]==tab))tab='lesson';
+function cap(w){return w.charAt(0)+w.slice(1).toLowerCase()}
+function linkify(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
+function buildSelect(){
+ $('#sel').innerHTML=MODS.map(m=>`<optgroup label="${m.title}">${ROWS.map((r,i)=>i+1).filter(n=>n>=m.range[0]&&n<=m.range[1]).map(n=>`<option value="${n}">${n}. ${strip(ROWS[n-1].title)}</option>`).join('')}</optgroup>`).join('');
+}
+function go(n,t){cur=Math.min(N,Math.max(1,n));if(t)tab=t;S={s:0,t:0};location.hash=String(cur);render();scrollTo({top:0})}
+function buildTabs(){
+ $('#tabs').innerHTML=TABS.map(t=>`<button class="tab ${t[0]==tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')+`<span class="score" id="score"></span>`;
+ $$('#tabs .tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;store.set('tab',tab);S={s:0,t:0};render();$('nav').scrollIntoView({behavior:'smooth'})});
+ updScore();
+}
+function render(){
+ const r=ROWS[cur-1],L=ln(cur),md=modOf(cur);
+ $('#h-title').innerHTML=fx(r.title);
+ $('#h-sub').textContent=md.title+' · Фізика, 8 клас'+(L.par?' · '+L.par:'');
+ document.title=strip(r.title)+' · Фізика 8';
+ $('#sel').value=cur;$('#bp').disabled=cur<=1;$('#bn').disabled=cur>=N;
+ buildTabs();
+ const m=$('#main');m.innerHTML='<section class="panel"></section>';const p=$('.panel',m);
+ ({lesson:pLesson,theory:pTheory,terms:pTerms,cards:pCards,ex:pEx,test:pTest,games:pGames})[tab](p);
+}
+function pLesson(p){
+ const r=ROWS[cur-1],L=ln(cur),g=L.goals||[],nw=words(cur).length,na=(L.acts||[]).length,nq=Math.min(10,more(cur).length);
+ p.innerHTML=`<h2>${fx(r.title)}</h2><p class="lead">${g.length?'Після уроку ви зможете: '+g.map(x=>fx(x)).join('; ')+'.':''}</p>
+ <div class="box"><h3>Що в цьому уроці</h3><ul><li>📖 Теорія за підручником${L.par?' ('+L.par+')':''}</li><li>📚 Терміни й 🃏 картки — ${nw} слів</li><li>✏️ Вправ: ${na}</li><li>🧪 Тест — ${nq} запитань</li><li>🎮 Ігри: кросворд, пам’ять, анаграми, бліц, правда чи міф</li><li>Кожна правильна відповідь дає ⭐</li></ul></div>
+ ${L.sum?`<div class="box"><span class="tag">Запам’ятайте</span><div class="sumb">${fx(L.sum)}</div></div>`:''}`;
+}
+function pTheory(p){const L=ln(cur);p.innerHTML=`<div class="box theory">${L.par?`<span class="tag">${L.par}</span>`:''}${fx(L.th||'<p>Теорія до цього уроку — у підручнику.</p>')}</div>${L.sum?`<div class="box"><span class="tag">Головне</span><div class="sumb">${fx(L.sum)}</div></div>`:''}`}
+function pTerms(p){
+ const W=words(cur);
+ p.innerHTML=`<h2>Терміни уроку</h2><p class="lead">Ці слова знадобляться для кросворда, анаграм і карток.</p><div class="box"><ul class="words">${W.map(w=>`<li><b>${cap(w[0])}</b><span class="ua">${fx(w[1])}</span></li>`).join('')}</ul></div>`;
+}
+function pCards(p){
+ const cards=words(cur).map(w=>[cap(w[0]),w[1]]);
+ (ln(cur).acts||[]).filter(a=>a.k=='flip').forEach(a=>cards.push(...a.cards));
+ if(!cards.length){p.innerHTML='<div class="box">Для цього уроку картки не передбачені.</div>';return}
+ let i=0,deck=[...cards];
+ p.innerHTML=`<h2>Картки</h2><p class="lead">Клацніть на картку, щоб перевернути.</p><div class="fc-wrap"><div class="fc" id="fc"><div class="face front"><div class="big" id="ft"></div><div class="small">Клацніть, щоб побачити відповідь</div></div><div class="face back"><div class="big" id="bt"></div></div></div></div><div class="fc-ctl"><button class="btn l" id="cp">◀</button><span id="cn" style="font-weight:800"></span><button class="btn l" id="cx">▶</button><button class="btn v" id="cs">🔀 Перемішати</button></div>`;
+ const fc=$('#fc',p),ft=$('#ft',p),bt=$('#bt',p),cn=$('#cn',p);const show=()=>{fc.classList.remove('flip');ft.innerHTML=fx(deck[i][0]);bt.innerHTML=fx(deck[i][1]);cn.textContent=(i+1)+' / '+deck.length};
+ fc.onclick=()=>fc.classList.toggle('flip');
+ $('#cp').onclick=()=>{i=(i+deck.length-1)%deck.length;show()};$('#cx').onclick=()=>{i=(i+1)%deck.length;show()};
+ $('#cs').onclick=()=>{deck=shuf(cards);i=0;show()};show();
+}
+function pEx(p){
+ const L=ln(cur),acts=(L.acts||[]).filter(a=>a.k!='flip');
+ p.innerHTML=`<h2>Вправи</h2><p class="lead">Кожна правильна відповідь дає ⭐</p>`;
+ if(!acts.length){p.innerHTML+='<div class="box">Для цього уроку вправ немає — перейдіть до тесту.</div>';return}
+ acts.forEach((a,i)=>{const b=document.createElement('div');b.className='box';b.innerHTML=`<span class="tag">Вправа ${i+1}</span> <b>${a.t||ACTN[a.k]||''}</b><div class="bd" style="margin-top:10px"></div>`;$('.bd',b).appendChild(actEl(a));p.appendChild(b)});
+}
+function pTest(p){
+ const Q=shuf(more(cur)).slice(0,10);
+ p.innerHTML=`<h2>Тест</h2><p class="lead">${Q.length} запитань. Оберіть правильну відповідь.</p>`;
+ const b=document.createElement('div');b.className='box';b.appendChild(quizEl(Q));p.appendChild(b);
+}
+function pGames(p){
+ p.innerHTML=`<h2>Ігри</h2><div class="chips" id="gcs"></div><div class="box" id="gbox"><p class="lead">Оберіть гру.</p></div>`;
+ const G=[['🧩 Кросворд','cw'],['🃏 Пам’ять','mem'],['🔤 Анаграми','an'],['⚡ Бліц 60 с','bz'],['🤔 Правда чи міф','tm'],['🔢 П’ятнашки','p15']];
+ $('#gcs').innerHTML=G.map(g=>`<button class="gc" data-g="${g[1]}">${g[0]}</button>`).join('');
+ $$('.gc',p).forEach(b=>b.onclick=()=>{$$('.gc',p).forEach(x=>x.classList.remove('on'));b.classList.add('on');const bx=$('#gbox',p);bx.innerHTML='';
+  const g=b.dataset.g;
+  if(g=='mem')bx.appendChild(memEl(words(cur).slice(0,8).map(w=>[cap(w[0]),w[1]])));
+  else bx.appendChild(gameEl(g,cur))});
+}
+/* ---------- старт ---------- */
+buildSelect();
+$('#sel').onchange=e=>go(+e.target.value);
+$('#bp').onclick=()=>go(cur-1);$('#bn').onclick=()=>go(cur+1);
+window.addEventListener('hashchange',()=>{const n=parseInt((location.hash||'').replace('#',''));if(n&&n!=cur&&n>=1&&n<=N){cur=n;S={s:0,t:0};render()}});
+render();
+</script>
+</body>
+</html>
